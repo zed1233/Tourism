@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حوس بيا - اتصل بنا</title>
+    
+    <link rel="stylesheet" href="style.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ==================== تخصيصات صفحة الاتصال ==================== */
+        
+        /* 1. Hero Section */
+        .contact-hero {
+            height: 50vh;
+            background: url('https://upload.wikimedia.org/wikipedia/commons/2/23/Laghouat_Centre_Ville.jpg') center/cover no-repeat fixed;
+            position: relative;
+            display: flex; align-items: center; justify-content: center; text-align: center;
+            border-radius: 0 0 50px 50px; overflow: hidden; margin-bottom: 60px;
+        }
+        
+        .hero-overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to bottom, rgba(15, 23, 42, 0.8), var(--main-bg));
+        }
+
+        .hero-content { position: relative; z-index: 2; color: white; padding: 20px; }
+        .hero-content h2 { 
+            font-size: 3.5rem; font-weight: 800; margin-bottom: 15px; 
+            text-shadow: 0 5px 20px rgba(0,0,0,0.6);
+        }
+        .hero-content p { font-size: 1.2rem; color: #e2e8f0; max-width: 600px; margin: 0 auto; }
+
+        /* 2. Grid System */
+        .contact-container {
+            max-width: 1200px; margin: 0 auto 60px; padding: 0 20px;
+            display: grid; grid-template-columns: 1fr 1.5fr; gap: 40px;
+        }
+
+        /* 3. Contact Info Cards */
+        .info-card {
+            background: var(--card-bg); border: 1px solid var(--border-color);
+            padding: 30px; border-radius: 20px; text-align: center;
+            transition: 0.3s; margin-bottom: 20px;
+            display: flex; align-items: center; gap: 20px;
+        }
+        .info-card:hover { transform: translateY(-5px); border-color: var(--secondary-color); }
+
+        .icon-box {
+            width: 60px; height: 60px; background: rgba(45, 212, 191, 0.15);
+            color: var(--secondary-color); border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.5rem; flex-shrink: 0;
+        }
+
+        .info-text h4 { margin: 0 0 5px; color: var(--text-main); font-size: 1.1rem; }
+        .info-text p { margin: 0; color: var(--text-sec); font-size: 0.95rem; }
+
+        /* 4. Form Styles (Glassmorphism) */
+        .form-wrapper {
+            background: rgba(30, 41, 59, 0.6); backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px); border: 1px solid var(--border-color);
+            padding: 40px; border-radius: 25px; box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+            position: relative; overflow: hidden;
+        }
+        .form-wrapper::before {
+            content: ''; position: absolute; top: 0; right: 0;
+            width: 5px; height: 100%; background: linear-gradient(to bottom, var(--primary-color), var(--secondary-color));
+        }
+
+        .input-group { margin-bottom: 20px; position: relative; }
+        .input-group label {
+            display: block; margin-bottom: 8px; color: var(--text-sec);
+            font-weight: 600; font-size: 0.9rem;
+        }
+        .input-field {
+            width: 100%; padding: 14px 15px 14px 45px;
+            background: var(--main-bg); border: 1px solid var(--border-color);
+            border-radius: 12px; color: var(--text-main); font-family: inherit;
+            transition: 0.3s; font-size: 1rem;
+        }
+        .input-field:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.15);
+        }
+        .field-icon {
+            position: absolute; left: 15px; top: 43px;
+            color: var(--text-sec); transition: 0.3s;
+        }
+        .input-field:focus + .field-icon { color: var(--primary-color); }
+        textarea.input-field { height: 150px; resize: none; }
+
+        .btn-send {
+            width: 100%; padding: 15px;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: white; border: none; border-radius: 12px;
+            font-weight: bold; font-size: 1.1rem; cursor: pointer;
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+            transition: 0.3s; box-shadow: 0 10px 20px rgba(139, 92, 246, 0.3);
+        }
+        .btn-send:hover { transform: translateY(-3px); box-shadow: 0 15px 30px rgba(139, 92, 246, 0.5); }
+
+        /* Map Section */
+        .map-container {
+            border-radius: 25px; overflow: hidden; height: 300px;
+            border: 1px solid var(--border-color); margin-bottom: 20px;
+        }
+
+        @media (max-width: 900px) {
+            .contact-container { grid-template-columns: 1fr; }
+            .contact-hero { height: 40vh; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1><i class="fas fa-map-marked-alt"></i> حوس بيا</h1>
+    <nav id="mainNav">
+        <a href="index.html">الرئيسية</a>
+        <a href="programs.html">البرامج</a>
+        <a href="ai-programmes.html">AI برامج</a>
+        <a href="hotels.html">الفنادق</a>
+        <a href="ai-hotels.html">AI فنادق</a>
+        <a href="souvenirs.html">التذكارات</a>
+        <a href="bookings.html">حجوزاتي</a>
+        <a href="contact.html" class="active" style="color:var(--secondary-color);">اتصل بنا</a>
+        
+        <button class="theme-btn" onclick="toggleTheme()" title="تغيير المظهر">
+            <i id="themeIcon" class="fas fa-moon"></i>
+        </button>
+        <div id="authLinks"></div>
+    </nav>
+</header>
+
+<main>
+    <section class="contact-hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content" data-aos="zoom-in">
+            <h2>تواصل معنا</h2>
+            <p>نحن هنا للإجابة على استفساراتك ومساعدتك في تخطيط رحلتك المثالية</p>
+        </div>
+    </section>
+
+    <div class="contact-container">
+        <div class="info-column" data-aos="fade-left">
+            <h3 style="margin-bottom: 25px; color: var(--text-main);">معلومات التواصل</h3>
+            
+            <div class="info-card">
+                <div class="icon-box"><i class="fas fa-map-marker-alt"></i></div>
+                <div class="info-text">
+                    <h4>المقر الرئيسي</h4>
+                    <p>حي المعمورة، الأغواط، الجزائر</p>
+                </div>
+            </div>
+            <div class="info-card">
+                <div class="icon-box"><i class="fas fa-phone-alt"></i></div>
+                <div class="info-text">
+                    <h4>الهاتف</h4>
+                    <p>+213 29 00 00 00</p>
+                </div>
+            </div>
+            <div class="info-card">
+                <div class="icon-box"><i class="fas fa-envelope-open-text"></i></div>
+                <div class="info-text">
+                    <h4>البريد الإلكتروني</h4>
+                    <p>support@hawsbiya.dz</p>
+                </div>
+            </div>
+
+            <h3 style="margin: 30px 0 20px; color: var(--text-main);">موقعنا على الخريطة</h3>
+            <div class="map-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d52816.60228373357!2d2.8396590499999996!3d33.8056237!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1289b76c02055555%3A0x6790530932062635!2sLaghouat!5e0!3m2!1sen!2sdz!4v1700000000000!5m2!1sen!2sdz" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+
+        <div class="form-column" data-aos="fade-right" data-aos-delay="200">
+            <div class="form-wrapper">
+                <h3 style="color: var(--primary-color); margin-bottom: 10px;">أرسل لنا رسالة</h3>
+                <p style="color: var(--text-sec); margin-bottom: 30px;">سقوم فريقنا بالرد عليك في أقرب وقت ممكن.</p>
+                
+                <form id="contactForm">
+                    <div class="input-group">
+                        <label for="name">الاسم الكامل</label>
+                        <input type="text" id="name" class="input-field" placeholder="اسمك الكريم" required>
+                        <i class="fas fa-user field-icon"></i>
+                    </div>
+                    <div class="input-group">
+                        <label for="email">البريد الإلكتروني</label>
+                        <input type="email" id="email" class="input-field" placeholder="email@example.com" required>
+                        <i class="fas fa-at field-icon"></i>
+                    </div>
+                    <div class="input-group">
+                        <label for="subject">الموضوع</label>
+                        <input type="text" id="subject" class="input-field" placeholder="سبب التواصل" required>
+                        <i class="fas fa-heading field-icon"></i>
+                    </div>
+                    <div class="input-group">
+                        <label for="message">الرسالة</label>
+                        <textarea id="message" class="input-field" placeholder="اكتب تفاصيل رسالتك هنا..." required></textarea>
+                        <i class="fas fa-comment-alt field-icon textarea-icon"></i>
+                    </div>
+                    <button type="submit" class="btn-send">
+                        إرسال الرسالة <i class="fas fa-paper-plane"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer style="background: #020617; border-top: 1px solid rgba(255,255,255,0.05); padding: 60px 20px 30px; margin-top: auto;">
+    <div class="container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; text-align: right;">
+        <div>
+            <h3 style="color: var(--primary-color); margin-bottom: 20px;">حوس بيا</h3>
+            <p style="color: var(--text-sec); font-size: 0.9rem;">نحن هنا لخدمتكم، تواصلوا معنا لأي استفسار أو اقتراح.</p>
+        </div>
+        <div>
+            <h4 style="color: white; margin-bottom: 20px;">روابط سريعة</h4>
+            <ul style="color: var(--text-sec); line-height: 2; font-size: 0.9rem;">
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="bookings.html">حجوزاتي</a></li>
+                <li><a href="contact.html">الأسئلة الشائعة</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4 style="color: white; margin-bottom: 20px;">تابعنا</h4>
+            <div style="display: flex; gap: 15px; font-size: 1.2rem; color: var(--text-sec);">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+            </div>
+        </div>
+    </div>
+    <div style="text-align: center; margin-top: 50px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.05); color: var(--text-sec); font-size: 0.85rem;">
+        &copy; 2025 حوس بيا - جميع الحقوق محفوظة
+    </div>
+</footer>
+
+<div class="modal-overlay" id="successModal">
+    <div class="modal-content" style="max-width: 400px; text-align: center; display: block; border-radius: 30px;">
+        <i class="fas fa-check-circle" style="font-size: 4rem; color: #10b981; margin-bottom: 20px;"></i>
+        <h3 style="color: var(--text-main);">تم الإرسال بنجاح!</h3>
+        <p style="color: var(--text-sec); margin-bottom: 20px;">شكراً لتواصلك معنا، سنرد عليك قريباً.</p>
+        <button onclick="document.getElementById('successModal').classList.remove('active')" class="btn-send" style="width:auto; margin:0 auto; padding: 10px 30px;">حسناً</button>
+    </div>
+</div>
+
+<div id="chat-widget-btn" onclick="toggleChat()" style="position: fixed; bottom: 30px; right: 30px; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 9999; color: white; background: var(--secondary-color); box-shadow: 0 0 20px rgba(45,212,191,0.4);">
+    <i class="fas fa-comments" style="font-size: 28px;"></i>
+</div>
+
+<div id="chat-box" style="display: none; position: fixed; bottom: 100px; right: 30px; width: 350px; height: 450px; background: var(--card-bg); border-radius: 20px; border: 1px solid var(--border-color); z-index: 9999; flex-direction: column; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.5);">
+    <div style="background: var(--primary-color); padding: 15px; color: white; display: flex; justify-content: space-between;">
+        <span><i class="fas fa-robot"></i> المساعد الذكي</span>
+        <i class="fas fa-times" onclick="toggleChat()" style="cursor: pointer;"></i>
+    </div>
+    <div id="chat-messages" style="flex: 1; padding: 15px; overflow-y: auto; color: var(--text-main);">
+        <div style="background: rgba(255,255,255,0.1); padding: 10px; border-radius: 10px; display:inline-block;">مرحباً! كيف يمكننا مساعدتك اليوم؟ ✉️</div>
+    </div>
+    <div style="padding: 15px; border-top: 1px solid var(--border-color); display:flex; gap:10px;">
+        <input type="text" id="chatInput" placeholder="اكتب سؤالك..." style="flex:1; padding:10px; border-radius: 20px; border:none; background:var(--main-bg); color:var(--text-main);">
+        <button onclick="sendMessage()" style="background: var(--secondary-color); border:none; width:40px; height:40px; border-radius:50%; cursor:pointer; color:white;"><i class="fas fa-paper-plane"></i></button>
+    </div>
+</div>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="chat-widget.js"></script>
+<script>
+    'use strict';
+    AOS.init({ duration: 800, once: true });
+
+    // === الثيم + المستخدم (موحد) ===
+    const themeIcon = document.getElementById('themeIcon');
+    if(localStorage.getItem('theme') === 'light'){
+        document.body.classList.add('light-mode');
+        themeIcon.classList.replace('fa-moon', 'fa-sun');
+    }
+    window.toggleTheme = function() {
+        document.body.classList.toggle('light-mode');
+        const isLight = document.body.classList.contains('light-mode');
+        localStorage.setItem('theme', isLight ? 'light' : 'dark');
+        themeIcon.classList.toggle('fa-moon', !isLight);
+        themeIcon.classList.toggle('fa-sun', isLight);
+    };
+
+    const user = JSON.parse(localStorage.getItem('hawsbiyaUser'));
+    const authLinks = document.getElementById('authLinks');
+    if(user) {
+        authLinks.innerHTML = `
+            <a href="profile.html" class="btn-auth"><i class="fas fa-user"></i> ${user.originalName || user.username}</a>
+            <i class="fas fa-sign-out-alt" onclick="logout()" title="خروج"></i>
+        `;
+        // ملء النموذج تلقائياً
+        document.getElementById('name').value = user.originalName || user.username;
+        if(user.email) document.getElementById('email').value = user.email;
+    } else {
+        authLinks.innerHTML = `<a href="login.html" class="btn-auth">دخول</a>`;
+    }
+
+    window.logout = function() {
+        if(confirm('تسجيل الخروج؟')) { localStorage.removeItem('hawsbiyaUser'); window.location.reload(); }
+    };
+
+    // === إرسال النموذج ===
+    document.getElementById('contactForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const btn = document.querySelector('.btn-send');
+        const originalText = btn.innerHTML;
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري الإرسال...';
+        btn.disabled = true;
+
+        const formData = {
+            name: document.getElementById('name').value,
+            email: document.getElementById('email').value,
+            subject: document.getElementById('subject').value,
+            message: document.getElementById('message').value,
+            date: new Date().toISOString()
+        };
+
+        try {
+            const res = await fetch('/api/messages', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(formData)
+            });
+            const result = await res.json();
+            
+            if (result.success) {
+                document.getElementById('successModal').classList.add('active');
+                document.getElementById('contactForm').reset();
+                if(user) document.getElementById('name').value = user.originalName || user.username;
+            } else {
+                alert('حدث خطأ أثناء الإرسال.');
+            }
+        } catch (err) {
+            console.error(err);
+            alert('تعذر الاتصال بالسيرفر.');
+        } finally {
+            btn.innerHTML = originalText;
+            btn.disabled = false;
+        }
+    });
+
+    // === الشات والتتبع ===
+    window.toggleChat = function() {
+        const box = document.getElementById('chat-box');
+        box.style.display = box.style.display === 'none' ? 'flex' : 'none';
+    };
+
+    window.sendMessage = async function() {
+        const input = document.getElementById('chatInput');
+        const text = input.value.trim();
+        if(!text) return;
+
+        const area = document.getElementById('chat-messages');
+        area.innerHTML += `<div style="background:var(--primary-color); padding:10px; border-radius:10px; margin:5px 0; text-align:left; color:white;">${text}</div>`;
+        input.value = '';
+
+        try {
+            const res = await fetch('/api/chat', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({message: text})
+            });
+            const data = await res.json();
+            area.innerHTML += `<div style="background:rgba(255,255,255,0.1); padding:10px; border-radius:10px; margin:5px 0;">${data.reply}</div>`;
+            area.scrollTop = area.scrollHeight;
+        } catch(e) {}
+    };
+
+    async function trackVisit(u) {
+        try {
+            const device = /Mobile/i.test(navigator.userAgent) ? 'Mobile' : 'Desktop';
+            await fetch('/api/track-visit', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({ device, username: u })
+            });
+        } catch(e) {}
+    }
+
+    // تتبع الزيارة
+    if(user) trackVisit(user.username);
+    else trackVisit('Guest');
+</script>
+</body>
+</html>

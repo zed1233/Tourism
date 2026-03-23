@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حوس بيا - بوابة الدخول</title>
+    
+    <link rel="stylesheet" href="style.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body {
+            background: url('https://upload.wikimedia.org/wikipedia/commons/e/e0/Ghardaia_M%27zab.jpg') center/cover no-repeat fixed;
+            min-height: 100vh; display: flex; justify-content: center; align-items: center;
+            position: relative; overflow: hidden;
+        }
+        .page-overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.92), rgba(15, 23, 42, 0.85));
+            z-index: 0;
+        }
+        .auth-container {
+            position: relative; z-index: 10;
+            background: rgba(30, 41, 59, 0.65);
+            backdrop-filter: blur(25px);
+            border: 1px solid rgba(255,255,255,0.12);
+            padding: 50px 40px; border-radius: 30px;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.5);
+            width: 100%; max-width: 480px; text-align: center;
+        }
+        .logo { 
+            font-size: 2.4rem; font-weight: 800; color: white; 
+            display: flex; align-items: center; gap: 12px; margin-bottom: 25px;
+        }
+        
+        /* تبديل التبويبات */
+        .toggle-wrapper {
+            background: rgba(15,23,42,0.75); padding: 6px; border-radius: 50px; 
+            display: flex; margin-bottom: 30px; border: 1px solid rgba(255,255,255,0.1);
+        }
+        .toggle-btn {
+            flex: 1; padding: 14px; border: none; background: transparent;
+            color: #94a3b8; font-weight: 700; border-radius: 50px; cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .toggle-btn.active {
+            background: var(--primary-color);
+            color: white;
+            box-shadow: 0 4px 15px rgba(139,92,246,0.4);
+        }
+
+        /* الحقول */
+        .input-group { margin-bottom: 22px; text-align: right; }
+        .input-group label {
+            display: block; margin-bottom: 8px; color: #94a3b8; font-size: 0.95rem; font-weight: 600;
+        }
+        .input-group input {
+            width: 100%; padding: 15px 18px;
+            background: rgba(15,23,42,0.6); border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 15px; color: white; font-size: 1.05rem;
+            transition: all 0.3s ease;
+        }
+        .input-group input:focus {
+            border-color: var(--secondary-color);
+            background: rgba(15,23,42,0.85);
+            box-shadow: 0 0 0 4px rgba(45,212,191,0.15);
+            transform: translateY(-1px);
+        }
+        .input-group input::placeholder { color: #64748b; }
+
+        .btn-primary {
+            width: 100%; padding: 16px; font-size: 1.1rem; margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="page-overlay"></div>
+
+<div class="auth-container" data-aos="zoom-in">
+    <a href="index.html" class="logo">
+        <i class="fas fa-map-marked-alt"></i> حوس بيا
+    </a>
+    
+    <div class="toggle-wrapper">
+        <button class="toggle-btn active" id="loginTab">تسجيل دخول</button>
+        <button class="toggle-btn" id="registerTab">إنشاء حساب</button>
+    </div>
+
+    <form id="authForm">
+        <div class="input-group">
+            <label>اسم المستخدم</label>
+            <input type="text" id="username" placeholder="أدخل اسم المستخدم" required>
+        </div>
+        <div class="input-group">
+            <label>كلمة المرور</label>
+            <input type="password" id="password" placeholder="••••••••" required>
+        </div>
+        <div class="input-group" id="confirmPassGroup" style="display:none;">
+            <label>تأكيد كلمة المرور</label>
+            <input type="password" id="confirmPassword" placeholder="••••••••">
+        </div>
+
+        <button type="submit" id="submitBtn" class="btn-primary">دخول</button>
+    </form>
+
+    <div id="messageBox" class="message" style="margin-top:20px;"></div>
+    
+    <a href="index.html" style="margin-top:25px; display:block; color:#94a3b8; font-size:0.95rem;">
+        ← العودة للصفحة الرئيسية
+    </a>
+</div>
+
+<script src="chat-widget.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    AOS.init();
+
+    let isLoginMode = true;
+    const messageBox = document.getElementById('messageBox');
+
+    // تبديل التبويبات
+    document.getElementById('loginTab').addEventListener('click', () => {
+        isLoginMode = true;
+        updateUI();
+    });
+    document.getElementById('registerTab').addEventListener('click', () => {
+        isLoginMode = false;
+        updateUI();
+    });
+
+    function updateUI() {
+        document.getElementById('confirmPassGroup').style.display = isLoginMode ? 'none' : 'block';
+        document.getElementById('submitBtn').innerHTML = isLoginMode ? 
+            'دخول <i class="fas fa-arrow-left"></i>' : 
+            'إنشاء حساب <i class="fas fa-user-plus"></i>';
+
+        document.getElementById('loginTab').classList.toggle('active', isLoginMode);
+        document.getElementById('registerTab').classList.toggle('active', !isLoginMode);
+    }
+
+    // معالجة الإرسال
+    document.getElementById('authForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById('submitBtn');
+        const originalText = btn.innerHTML;
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري المعالجة...';
+        btn.disabled = true;
+
+        const username = document.getElementById('username').value.trim();
+        const password = document.getElementById('password').value;
+
+        try {
+            const url = isLoginMode ? '/api/login' : '/api/users';
+            const body = isLoginMode ? 
+                { username, password } : 
+                { username, password, originalName: username };
+
+            const res = await fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(body)
+            });
+
+            const data = await res.json();
+
+            if (data.success) {
+                if (isLoginMode) {
+                    localStorage.setItem('hawsbiyaUser', JSON.stringify(data.user));
+                    messageBox.innerHTML = '✅ تم تسجيل الدخول بنجاح!';
+                    messageBox.className = 'message success';
+                    setTimeout(() => window.location.href = 'index.html', 1000);
+                } else {
+                    messageBox.innerHTML = '✅ تم إنشاء الحساب بنجاح!';
+                    messageBox.className = 'message success';
+                    setTimeout(() => { isLoginMode = true; updateUI(); }, 1500);
+                }
+            } else {
+                throw new Error(data.message || 'حدث خطأ');
+            }
+        } catch (err) {
+            messageBox.innerHTML = '❌ ' + err.message;
+            messageBox.className = 'message error';
+        } finally {
+            btn.innerHTML = originalText;
+            btn.disabled = false;
+        }
+    });
+
+    // تشغيل أولي
+    updateUI();
+</script>
+</body>
+</html>

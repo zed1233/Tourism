@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حوس بيا - إدارة الحجوزات</title>
+    
+    <link rel="stylesheet" href="style.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ==================== تخصيصات صفحة الحجوزات ==================== */
+        
+        /* 1. Hero Section */
+        .bookings-hero {
+            height: 45vh;
+            background: url('https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Sahara_algerien.jpg/1280px-Sahara_algerien.jpg') center/cover no-repeat fixed;
+            position: relative;
+            display: flex; align-items: center; justify-content: center; text-align: center;
+            border-radius: 0 0 50px 50px; overflow: hidden; margin-bottom: 60px;
+        }
+        
+        .hero-overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to bottom, rgba(15, 23, 42, 0.8), var(--main-bg));
+        }
+
+        .hero-content { position: relative; z-index: 2; color: white; padding: 20px; }
+        .hero-content h2 { font-size: 3rem; font-weight: 800; margin-bottom: 10px; }
+        .hero-content p { font-size: 1.1rem; color: #cbd5e1; }
+
+        /* 2. Tabs Design */
+        .tabs-wrapper {
+            max-width: 900px; margin: -90px auto 40px; padding: 0 20px;
+            position: relative; z-index: 10; display: flex; justify-content: center;
+        }
+        
+        .tabs-box {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--border-color);
+            border-radius: 20px; padding: 10px;
+            display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+        }
+
+        .tab-btn {
+            background: transparent; border: none; color: var(--text-sec);
+            padding: 10px 20px; border-radius: 12px; cursor: pointer;
+            font-weight: 700; transition: 0.3s; display: flex; align-items: center; gap: 8px;
+            font-family: inherit; font-size: 0.95rem;
+        }
+        .tab-btn:hover { background: rgba(139, 92, 246, 0.1); color: var(--primary-color); }
+        .tab-btn.active {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: white; box-shadow: 0 5px 15px rgba(139, 92, 246, 0.3);
+        }
+        .tab-btn.trash-tab.active { background: #ef4444; box-shadow: 0 5px 15px rgba(239, 68, 68, 0.3); }
+
+        /* 3. Booking Card (Ticket Style) */
+        .booking-item {
+            background: var(--card-bg); border: 1px solid var(--border-color);
+            border-radius: 20px; padding: 25px; margin-bottom: 25px;
+            display: grid; grid-template-columns: auto 1fr auto; gap: 25px; align-items: center;
+            transition: 0.3s; position: relative; overflow: hidden;
+        }
+        .booking-item:hover { transform: translateY(-5px); border-color: var(--primary-color); box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+
+        .service-icon {
+            width: 70px; height: 70px; border-radius: 18px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.8rem; flex-shrink: 0;
+        }
+        .icon-hotel { background: rgba(245, 158, 11, 0.15); color: #f59e0b; }
+        .icon-program { background: rgba(16, 185, 129, 0.15); color: #10b981; }
+        .icon-souvenir { background: rgba(236, 72, 153, 0.15); color: #ec4899; }
+        .icon-deleted { background: rgba(239, 68, 68, 0.15); color: #ef4444; filter: grayscale(1); }
+
+        .booking-details h3 { margin: 0 0 10px; color: var(--text-main); font-size: 1.3rem; }
+        .meta-row { display: flex; gap: 20px; color: var(--text-sec); font-size: 0.9rem; flex-wrap: wrap; }
+        .meta-item { display: flex; align-items: center; gap: 6px; }
+
+        .status-badge {
+            padding: 4px 10px; border-radius: 8px; font-size: 0.8rem; font-weight: bold;
+        }
+        .status-pending { background: rgba(245, 158, 11, 0.1); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.2); }
+        .status-confirmed { background: rgba(16, 185, 129, 0.1); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.2); }
+
+        .booking-actions {
+            display: flex; flex-direction: column; align-items: flex-end; gap: 15px;
+            border-right: 1px dashed var(--border-color); padding-right: 25px;
+        }
+        .price { font-size: 1.4rem; font-weight: 800; color: var(--secondary-color); }
+
+        .btn-action {
+            padding: 8px 16px; border-radius: 10px; cursor: pointer; border: none;
+            font-weight: bold; font-size: 0.9rem; transition: 0.2s; display: flex; align-items: center; gap: 6px;
+        }
+        .btn-cancel { background: rgba(239, 68, 68, 0.1); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.2); }
+        .btn-cancel:hover { background: #ef4444; color: white; }
+        .btn-restore { background: rgba(16, 185, 129, 0.1); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.2); }
+        .btn-restore:hover { background: #10b981; color: white; }
+        .btn-perm-delete { background: #7f1d1d; color: #fca5a5; }
+        .btn-perm-delete:hover { background: #991b1b; color: white; }
+
+        .empty-state { text-align: center; padding: 80px 20px; color: var(--text-sec); }
+        .empty-icon { font-size: 4rem; margin-bottom: 20px; opacity: 0.3; }
+
+        @media (max-width: 768px) {
+            .booking-item { grid-template-columns: 1fr; text-align: center; gap: 15px; }
+            .booking-actions { border-right: none; border-top: 1px dashed var(--border-color); padding-right: 0; padding-top: 15px; align-items: center; flex-direction: row; justify-content: space-between; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1><i class="fas fa-map-marked-alt"></i> حوس بيا</h1>
+    <nav id="mainNav">
+        <a href="index.html">الرئيسية</a>
+        <a href="programs.html">البرامج</a>
+        <a href="ai-programmes.html">AI برامج</a>
+        <a href="hotels.html">الفنادق</a>
+        <a href="ai-hotels.html">AI فنادق</a>
+        <a href="souvenirs.html">التذكارات</a>
+        <a href="bookings.html" class="active" style="color:var(--secondary-color);">حجوزاتي</a>
+        <a href="contact.html">اتصل بنا</a>
+        
+        <button class="theme-btn" onclick="toggleTheme()" title="تغيير المظهر">
+            <i id="themeIcon" class="fas fa-moon"></i>
+        </button>
+        <div id="authLinks"></div>
+    </nav>
+</header>
+
+<main>
+    <section class="bookings-hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content" data-aos="zoom-in">
+            <h2>إدارة رحلاتك</h2>
+            <p>تتبع حالة حجوزاتك، عدلها، أو قم بإدارتها بكل سهولة من مكان واحد</p>
+        </div>
+    </section>
+
+    <div class="tabs-wrapper" data-aos="fade-up">
+        <div class="tabs-box">
+            <button class="tab-btn active" onclick="filterBookings(this, 'all')"><i class="fas fa-th-large"></i> الكل</button>
+            <button class="tab-btn" onclick="filterBookings(this, 'hotels')"><i class="fas fa-bed"></i> فنادق</button>
+            <button class="tab-btn" onclick="filterBookings(this, 'programs')"><i class="fas fa-route"></i> برامج</button>
+            <button class="tab-btn" onclick="filterBookings(this, 'souvenirs')"><i class="fas fa-gift"></i> تذكارات</button>
+            <button class="tab-btn trash-tab" onclick="filterBookings(this, 'trash')"><i class="fas fa-trash-alt"></i> المحذوفات</button>
+        </div>
+    </div>
+
+    <div class="container" id="bookingsList">
+        <!-- يتم ملؤه بالـ JS -->
+    </div>
+</main>
+
+<footer style="background: #020617; border-top: 1px solid rgba(255,255,255,0.05); padding: 60px 20px 30px; margin-top: auto;">
+    <div class="container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; text-align: right;">
+        <div>
+            <h3 style="color: var(--primary-color); margin-bottom: 20px;">حوس بيا</h3>
+            <p style="color: var(--text-sec); font-size: 0.9rem;">رفيقك الدائم في كل رحلة، من التخطيط إلى التنفيذ.</p>
+        </div>
+        <div>
+            <h4 style="color: white; margin-bottom: 20px;">روابط سريعة</h4>
+            <ul style="color: var(--text-sec); line-height: 2; font-size: 0.9rem;">
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="programs.html">البرامج</a></li>
+                <li><a href="contact.html">الدعم الفني</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4 style="color: white; margin-bottom: 20px;">تابعنا</h4>
+            <div style="display: flex; gap: 15px; font-size: 1.2rem; color: var(--text-sec);">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+        </div>
+    </div>
+    <div style="text-align: center; margin-top: 50px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.05); color: var(--text-sec); font-size: 0.85rem;">
+        &copy; 2025 حوس بيا - جميع الحقوق محفوظة
+    </div>
+</footer>
+
+<div id="customModal" class="modal-overlay">
+    <div class="modal-content" style="border-radius: 25px; padding: 40px;">
+        <i class="fas fa-exclamation-triangle fa-3x" style="color:#ef4444; margin-bottom:20px;"></i>
+        <h3 id="modalTitle" style="color:var(--text-main); margin:0 0 10px;">تأكيد الإجراء</h3>
+        <p id="modalMessage" style="color:var(--text-sec); margin-bottom: 25px;">هل أنت متأكد من رغبتك في المتابعة؟</p>
+        <div id="modalFooter" style="display:flex; justify-content:center; gap:10px;"></div>
+    </div>
+</div>
+
+<div id="chat-widget-btn" onclick="toggleChat()" style="position: fixed; bottom: 30px; right: 30px; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 9999; color: white; background: var(--secondary-color); box-shadow: 0 0 20px rgba(45,212,191,0.4);">
+    <i class="fas fa-comments" style="font-size: 28px;"></i>
+</div>
+
+<div id="chat-box" style="display: none; position: fixed; bottom: 100px; right: 30px; width: 350px; height: 450px; background: var(--card-bg); border-radius: 20px; border: 1px solid var(--border-color); z-index: 9999; flex-direction: column; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.5);">
+    <div style="background: var(--primary-color); padding: 15px; color: white; display: flex; justify-content: space-between;">
+        <span><i class="fas fa-robot"></i> المساعد الذكي</span>
+        <i class="fas fa-times" onclick="toggleChat()" style="cursor: pointer;"></i>
+    </div>
+    <div id="chat-messages" style="flex: 1; padding: 15px; overflow-y: auto; color: var(--text-main);">
+        <div style="background: rgba(255,255,255,0.1); padding: 10px; border-radius: 10px; display:inline-block;">مرحباً! أنا هنا لمساعدتك في إدارة حجوزاتك. 📅</div>
+    </div>
+    <div style="padding: 15px; border-top: 1px solid var(--border-color); display:flex; gap:10px;">
+        <input type="text" id="chatInput" placeholder="اكتب سؤالك..." style="flex:1; padding:10px; border-radius: 20px; border:none; background:var(--main-bg); color:var(--text-main);">
+        <button onclick="sendMessage()" style="background: var(--secondary-color); border:none; width:40px; height:40px; border-radius:50%; cursor:pointer; color:white;"><i class="fas fa-paper-plane"></i></button>
+    </div>
+</div>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="chat-widget.js"></script>
+<script>
+    'use strict';
+    AOS.init({ duration: 800, once: true });
+
+    let allBookings = [];
+    let currentTab = 'all';
+
+    // === الثيم + المستخدم (موحد) ===
+    const themeIcon = document.getElementById('themeIcon');
+    if(localStorage.getItem('theme') === 'light'){
+        document.body.classList.add('light-mode');
+        themeIcon.classList.replace('fa-moon', 'fa-sun');
+    }
+    window.toggleTheme = function() {
+        document.body.classList.toggle('light-mode');
+        const isLight = document.body.classList.contains('light-mode');
+        localStorage.setItem('theme', isLight ? 'light' : 'dark');
+        themeIcon.classList.toggle('fa-moon', !isLight);
+        themeIcon.classList.toggle('fa-sun', isLight);
+    };
+
+    const user = JSON.parse(localStorage.getItem('hawsbiyaUser'));
+    const authLinks = document.getElementById('authLinks');
+    if(!user) {
+        window.location.href = 'login.html';
+    } else {
+        authLinks.innerHTML = `
+            <a href="profile.html" class="btn-auth"><i class="fas fa-user"></i> ${user.originalName || user.username}</a>
+            <i class="fas fa-sign-out-alt" onclick="logout()" title="خروج"></i>
+        `;
+    }
+
+    window.logout = function() {
+        if(confirm('تسجيل الخروج؟')) { localStorage.removeItem('hawsbiyaUser'); window.location.href = 'login.html'; }
+    };
+
+    // === تحميل الحجوزات ===
+    async function loadBookings() {
+        try {
+            const res = await fetch(`/api/bookings?username=${user.username}`);
+            allBookings = await res.json();
+            renderBookings();
+        } catch (e) { console.error(e); }
+    }
+
+    window.filterBookings = function(btn, type) {
+        currentTab = type;
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderBookings();
+    };
+
+    function renderBookings() {
+        const container = document.getElementById('bookingsList');
+        container.innerHTML = '';
+
+        let filtered = [];
+        const isTrash = currentTab === 'trash';
+
+        if (isTrash) {
+            filtered = allBookings.filter(b => b.isDeleted);
+        } else {
+            const active = allBookings.filter(b => !b.isDeleted);
+            if (currentTab === 'all') filtered = active;
+            else if (currentTab === 'hotels') filtered = active.filter(b => /فندق|نزل|hotel/i.test(b.type || ''));
+            else if (currentTab === 'programs') filtered = active.filter(b => /برنامج|رحلة|program/i.test(b.type || ''));
+            else if (currentTab === 'souvenirs') filtered = active.filter(b => /تذكار|منتج|souvenir/i.test(b.type || ''));
+        }
+
+        if (filtered.length === 0) {
+            container.innerHTML = `
+                <div class="empty-state" data-aos="zoom-in">
+                    <i class="fas fa-clipboard-list empty-icon"></i>
+                    <h3>لا توجد حجوزات هنا</h3>
+                    <p>${isTrash ? 'سلة المحذوفات فارغة' : 'لم تقم بأي حجز بعد، استكشف عروضنا!'}</p>
+                    ${!isTrash ? '<a href="programs.html" class="btn-primary" style="display:inline-block; width:auto; margin-top:15px;">استكشف البرامج</a>' : ''}
+                </div>`;
+            return;
+        }
+
+        filtered.forEach((b, index) => {
+            let iconClass = 'icon-program', iconName = 'fas fa-route';
+            const t = (b.type || '').toLowerCase();
+
+            if (b.isDeleted) { iconClass = 'icon-deleted'; iconName = 'fas fa-trash'; }
+            else if (/فندق|نزل|hotel/.test(t)) { iconClass = 'icon-hotel'; iconName = 'fas fa-bed'; }
+            else if (/تذكار|منتج|souvenir/.test(t)) { iconClass = 'icon-souvenir'; iconName = 'fas fa-gift'; }
+
+            let actions = b.isDeleted ?
+                `<button class="btn-action btn-restore" onclick="restoreBooking('${b.id}')"><i class="fas fa-undo"></i> استعادة</button>
+                 <button class="btn-action btn-perm-delete" onclick="deleteForever('${b.id}')"><i class="fas fa-times"></i> حذف نهائي</button>` :
+                `<button class="btn-action btn-cancel" onclick="moveToTrash('${b.id}')"><i class="fas fa-trash-alt"></i> إلغاء الحجز</button>`;
+
+            const statusBadge = b.status === 'pending' ?
+                `<span class="status-badge status-pending"><i class="fas fa-clock"></i> قيد المراجعة</span>` :
+                `<span class="status-badge status-confirmed"><i class="fas fa-check-circle"></i> مؤكد</span>`;
+
+            const html = `
+                <div class="booking-item" data-aos="fade-up" data-aos-delay="${index * 50}">
+                    <div class="service-icon ${iconClass}"><i class="${iconName}"></i></div>
+                    <div class="booking-details">
+                        <h3>${b.serviceName}</h3>
+                        <div class="meta-row">
+                            <div class="meta-item"><i class="far fa-calendar-alt"></i> ${b.date}</div>
+                            <div class="meta-item"><i class="fas fa-tag"></i> ${b.type}</div>
+                            <div class="meta-item">${statusBadge}</div>
+                        </div>
+                    </div>
+                    <div class="booking-actions">
+                        <div class="price">${b.price} دج</div>
+                        <div style="display:flex; gap:10px;">${actions}</div>
+                    </div>
+                </div>`;
+            container.innerHTML += html;
+        });
+    }
+
+    // === إجراءات الحجز ===
+    function showConfirm(title, msg, callback) {
+        const modal = document.getElementById('customModal');
+        document.getElementById('modalTitle').innerText = title;
+        document.getElementById('modalMessage').innerText = msg;
+        const footer = document.getElementById('modalFooter');
+        footer.innerHTML = `
+            <button onclick="this.closest('.modal-overlay').classList.remove('active');" class="btn-action" style="background:rgba(255,255,255,0.1);">إلغاء</button>
+            <button onclick="this.closest('.modal-overlay').classList.remove('active'); ${callback}" class="btn-action" style="background:#ef4444; color:white;">نعم، متأكد</button>`;
+        modal.classList.add('active');
+    }
+
+    window.moveToTrash = function(id) {
+        showConfirm('إلغاء الحجز', 'سيتم نقل الحجز إلى المهملات، يمكنك استعادته لاحقاً.', `moveToTrashConfirm('${id}');`);
+    };
+    window.moveToTrashConfirm = async function(id) {
+        try { await fetch(`/api/bookings/${id}`, { method: 'DELETE' }); loadBookings(); } catch(e) {}
+    };
+
+    window.restoreBooking = async function(id) {
+        try { await fetch(`/api/bookings/${id}/restore`, { method: 'PUT' }); loadBookings(); } catch(e) {}
+    };
+
+    window.deleteForever = function(id) {
+        showConfirm('حذف نهائي', 'لا يمكن التراجع عن هذا الإجراء! هل أنت متأكد؟', `deleteForeverConfirm('${id}');`);
+    };
+    window.deleteForeverConfirm = async function(id) {
+        try { await fetch(`/api/bookings/${id}/permanent`, { method: 'DELETE' }); loadBookings(); } catch(e) {}
+    };
+
+    // === الشات والتتبع ===
+    window.toggleChat = function() {
+        const box = document.getElementById('chat-box');
+        box.style.display = box.style.display === 'none' ? 'flex' : 'none';
+    };
+
+    window.sendMessage = async function() {
+        const input = document.getElementById('chatInput');
+        const text = input.value.trim();
+        if(!text) return;
+
+        const area = document.getElementById('chat-messages');
+        area.innerHTML += `<div style="background:var(--primary-color); padding:10px; border-radius:10px; margin:5px 0; text-align:left; color:white;">${text}</div>`;
+        input.value = '';
+
+        try {
+            const res = await fetch('/api/chat', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({message: text}) });
+            const data = await res.json();
+            area.innerHTML += `<div style="background:rgba(255,255,255,0.1); padding:10px; border-radius:10px; margin:5px 0;">${data.reply}</div>`;
+            area.scrollTop = area.scrollHeight;
+        } catch(e) {}
+    };
+
+    // تتبع الزيارة
+    async function trackVisit(u) {
+        try {
+            const device = /Mobile/i.test(navigator.userAgent) ? 'Mobile' : 'Desktop';
+            await fetch('/api/track-visit', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({ device, username: u })
+            });
+        } catch(e) {}
+    }
+
+    loadBookings();
+</script>
+</body>
+</html>

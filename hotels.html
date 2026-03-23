@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حوس بيا - فنادق وإقامات</title>
+    
+    <link rel="stylesheet" href="style.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ==================== تخصيصات صفحة الفنادق ==================== */
+        
+        /* 1. Hero Section */
+        .hotels-hero {
+            height: 60vh;
+            background: url('https://upload.wikimedia.org/wikipedia/commons/e/e8/Hotel_Royal_Oran.jpg') center/cover no-repeat fixed;
+            position: relative;
+            display: flex; align-items: center; justify-content: center; text-align: center;
+            border-radius: 0 0 50px 50px; overflow: hidden; margin-bottom: 50px;
+        }
+        
+        .hero-overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to bottom, rgba(15, 23, 42, 0.6), var(--main-bg));
+        }
+
+        .hero-content { position: relative; z-index: 2; color: white; padding: 20px; }
+        .hero-content h2 { 
+            font-size: 3rem; font-weight: 800; margin-bottom: 10px; 
+            text-shadow: 0 5px 15px rgba(0,0,0,0.5);
+        }
+        .hero-content p { font-size: 1.2rem; color: #cbd5e1; max-width: 600px; margin: 0 auto; }
+
+        /* 2. شريط الفلترة (نفس ستايل البرامج لتوحيد الهوية) */
+        .filter-container {
+            max-width: 1000px; margin: -80px auto 50px; padding: 20px;
+            position: relative; z-index: 10;
+        }
+        
+        .filter-bar {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--border-color);
+            border-radius: 20px; padding: 20px;
+            display: flex; gap: 15px; flex-wrap: wrap; align-items: center;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+        }
+
+        .filter-group { flex: 1; min-width: 200px; }
+        .filter-group label { display: block; color: var(--text-sec); font-size: 0.85rem; margin-bottom: 8px; font-weight: bold; }
+        
+        .filter-input {
+            width: 100%; padding: 12px 15px; 
+            background: var(--main-bg); color: var(--text-main);
+            border: 1px solid var(--border-color); border-radius: 12px;
+            font-family: inherit; transition: 0.3s;
+        }
+        .filter-input:focus { border-color: var(--primary-color); box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.2); }
+
+        .btn-filter {
+            background: linear-gradient(135deg, var(--secondary-color), #10b981);
+            color: white; border: none; padding: 12px 25px; border-radius: 12px;
+            font-weight: bold; cursor: pointer; height: 48px; margin-top: 24px;
+            display: flex; align-items: center; gap: 8px; transition: 0.3s;
+        }
+        .btn-filter:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(16, 185, 129, 0.4); }
+
+        /* 3. تخصيص كروت الفنادق */
+        .card-rating-badge {
+            position: absolute; top: 15px; left: 15px;
+            background: rgba(255, 255, 255, 0.95); padding: 5px 10px;
+            border-radius: 10px; font-weight: bold; color: #f59e0b;
+            display: flex; align-items: center; gap: 5px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1); z-index: 2;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1><i class="fas fa-map-marked-alt"></i> حوس بيا</h1>
+    <nav id="mainNav">
+        <a href="index.html">الرئيسية</a>
+        <a href="programs.html">البرامج</a>
+        <a href="ai-programmes.html">AI برامج</a>
+        <a href="hotels.html" class="active" style="color:var(--secondary-color);">الفنادق</a>
+        <a href="ai-hotels.html">AI فنادق</a>
+        <a href="souvenirs.html">التذكارات</a>
+        <a href="bookings.html">حجوزاتي</a>
+        <a href="contact.html">اتصل بنا</a>
+        
+        <button class="theme-btn" onclick="toggleTheme()" title="تغيير المظهر">
+            <i id="themeIcon" class="fas fa-moon"></i>
+        </button>
+
+        <div id="authLinks"></div>
+    </nav>
+</header>
+
+<main>
+    <section class="hotels-hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content" data-aos="fade-up">
+            <h2>إقامات فاخرة</h2>
+            <p>اختر من بين أفضل الفنادق والنزل التقليدية لتجربة راحة لا مثيل لها</p>
+        </div>
+    </section>
+
+    <div class="filter-container" data-aos="fade-up" data-aos-delay="100">
+        <div class="filter-bar">
+            <div class="filter-group">
+                <label><i class="fas fa-search"></i> بحث</label>
+                <input type="text" id="searchInput" class="filter-input" placeholder="اسم الفندق، المدينة...">
+            </div>
+            <div class="filter-group">
+                <label><i class="fas fa-star"></i> التصنيف</label>
+                <select id="starsSelect" class="filter-input">
+                    <option value="all">الكل</option>
+                    <option value="5">5 نجوم</option>
+                    <option value="4">4 نجوم</option>
+                    <option value="3">3 نجوم</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label><i class="fas fa-money-bill-wave"></i> السعر الأقصى (لليلة)</label>
+                <select id="priceSelect" class="filter-input">
+                    <option value="all">كل الأسعار</option>
+                    <option value="5000">أقل من 5000 دج</option>
+                    <option value="10000">أقل من 10000 دج</option>
+                    <option value="15000">أقل من 15000 دج</option>
+                </select>
+            </div>
+            <button class="btn-filter" onclick="applyFilters()">
+                بحث وتصفية
+            </button>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="grid-container" id="hotelsGrid">
+            <div style="text-align: center; width: 100%; grid-column: 1/-1; padding: 40px;">
+                <i class="fas fa-circle-notch fa-spin fa-3x" style="color:var(--primary-color)"></i>
+                <p style="margin-top: 20px; color:var(--text-sec)">جاري البحث عن أفضل الإقامات...</p>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer style="background: #020617; border-top: 1px solid rgba(255,255,255,0.05); padding: 60px 20px 30px; margin-top: auto;">
+    <div class="container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; text-align: right;">
+        <div>
+            <h3 style="color: var(--primary-color); margin-bottom: 20px;">حوس بيا</h3>
+            <p style="color: var(--text-sec); font-size: 0.9rem;">نضمن لك إقامة مريحة وتجربة لا تُنسى في أرقى فنادق الجزائر.</p>
+        </div>
+        <div>
+            <h4 style="color: white; margin-bottom: 20px;">روابط هامة</h4>
+            <ul style="color: var(--text-sec); line-height: 2; font-size: 0.9rem;">
+                <li><a href="ai-hotels.html">اقتراح فندق بالذكاء الاصطناعي</a></li>
+                <li><a href="bookings.html">حجوزاتي</a></li>
+                <li><a href="contact.html">المساعدة والدعم</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4 style="color: white; margin-bottom: 20px;">تابعنا</h4>
+            <div style="display: flex; gap: 15px; font-size: 1.2rem; color: var(--text-sec);">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+        </div>
+    </div>
+    <div style="text-align: center; margin-top: 50px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.05); color: var(--text-sec); font-size: 0.85rem;">
+        &copy; 2025 حوس بيا - جميع الحقوق محفوظة
+    </div>
+</footer>
+
+<div class="modal-overlay" id="bookingModal">
+    <div class="modal-container">
+        <div class="modal-image" style="background: #000;">
+            <img id="modalImg" src="" alt="Hotel Image" style="width:100%; height:100%; object-fit:cover;">
+            <div class="modal-close" onclick="closeModal()" style="position:absolute; top:20px; right:20px;">
+                <i class="fas fa-times"></i>
+            </div>
+        </div>
+        
+        <div class="modal-content">
+            <h2 id="modalTitle" style="color: var(--primary-color);">اسم الفندق</h2>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin:10px 0;">
+                <div id="modalPrice" style="font-size: 1.5rem; font-weight: 800; color: var(--secondary-color);">0 دج</div>
+                <span style="background:rgba(139, 92, 246, 0.1); padding:5px 10px; border-radius:10px; font-size:0.9rem;">لكل ليلة</span>
+            </div>
+            <p id="modalDesc" style="color: var(--text-sec); margin-bottom: 20px; line-height:1.6;">الوصف...</p>
+            
+            <div class="booking-form">
+                <div id="userInfoHint" style="background:rgba(139, 92, 246, 0.1); color:var(--primary-color); padding:10px; border-radius:10px; margin-bottom:15px; display:none; font-size:0.9rem;">
+                    <i class="fas fa-user-check"></i> الحجز باسم: <strong id="autoName">...</strong>
+                </div>
+                
+                <input type="hidden" id="serviceId">
+                <input type="hidden" id="serviceName">
+                <input type="hidden" id="servicePrice">
+
+                <input type="text" id="bkName" placeholder="الاسم الكامل">
+                <input type="tel" id="bkPhone" placeholder="رقم الهاتف">
+                
+                <label style="display:block; margin:10px 0 5px; color:var(--text-sec); font-size:0.9rem;">تاريخ الوصول:</label>
+                <input type="date" id="bkDate">
+                
+                <button class="btn-primary" id="confirmBookingBtn" style="width:100%; margin-top:20px; padding:15px;">
+                    تأكيد الحجز <i class="fas fa-check"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal-overlay" id="successModal">
+    <div class="modal-content" style="max-width: 400px; text-align: center; display: block; border-radius:30px;">
+        <i class="fas fa-check-circle" style="font-size: 4rem; color: #10b981; margin-bottom: 20px;"></i>
+        <h3 style="color: var(--text-main);">تم الحجز بنجاح!</h3>
+        <p style="color: var(--text-sec); margin-bottom: 20px;">تم تسجيل طلبك، يمكنك متابعته في صفحة حجوزاتي.</p>
+        <button onclick="window.location.href='bookings.html'" class="btn-primary">الذهاب للحجوزات</button>
+    </div>
+</div>
+
+<div id="chat-widget-btn" onclick="toggleChat()" style="position: fixed; bottom: 30px; right: 30px; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 9999; color: white; background: var(--secondary-color); box-shadow: 0 0 20px rgba(45,212,191,0.4);">
+    <i class="fas fa-comments" style="font-size: 28px;"></i>
+</div>
+
+<div id="chat-box" style="display: none; position: fixed; bottom: 100px; right: 30px; width: 350px; height: 450px; background: var(--card-bg); border-radius: 20px; border: 1px solid var(--border-color); z-index: 9999; flex-direction: column; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.5);">
+    <div style="background: var(--primary-color); padding: 15px; color: white; display: flex; justify-content: space-between;">
+        <span><i class="fas fa-robot"></i> المساعد الذكي</span>
+        <i class="fas fa-times" onclick="toggleChat()" style="cursor: pointer;"></i>
+    </div>
+    <div id="chat-messages" style="flex: 1; padding: 15px; overflow-y: auto; color: var(--text-main);">
+        <div style="background: rgba(255,255,255,0.1); padding: 10px; border-radius: 10px; display:inline-block;">مرحباً! هل تبحث عن فندق بمواصفات معينة؟ 🏨</div>
+    </div>
+    <div style="padding: 15px; border-top: 1px solid var(--border-color); display:flex; gap:10px;">
+        <input type="text" id="chatInput" placeholder="اكتب سؤالك..." style="flex:1; padding:10px; border-radius: 20px; border:none; background:var(--main-bg); color:var(--text-main);">
+        <button onclick="sendMessage()" style="background: var(--secondary-color); border:none; width:40px; height:40px; border-radius:50%; cursor:pointer; color:white;"><i class="fas fa-paper-plane"></i></button>
+    </div>
+</div>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="chat-widget.js"></script>
+<script>
+    'use strict';
+    AOS.init({ duration: 800, once: true });
+
+    let allHotels = [];
+
+    // === الثيم + المستخدم (موحد مع باقي الصفحات) ===
+    const themeIcon = document.getElementById('themeIcon');
+    if(localStorage.getItem('theme') === 'light'){
+        document.body.classList.add('light-mode');
+        themeIcon.classList.replace('fa-moon', 'fa-sun');
+    }
+    window.toggleTheme = function() {
+        document.body.classList.toggle('light-mode');
+        const isLight = document.body.classList.contains('light-mode');
+        localStorage.setItem('theme', isLight ? 'light' : 'dark');
+        themeIcon.classList.toggle('fa-moon', !isLight);
+        themeIcon.classList.toggle('fa-sun', isLight);
+    };
+
+    const user = JSON.parse(localStorage.getItem('hawsbiyaUser'));
+    const authLinks = document.getElementById('authLinks');
+    if (user) {
+        authLinks.innerHTML = `
+            <a href="profile.html" class="btn-auth"><i class="fas fa-user"></i> ${user.originalName || user.username}</a>
+            <i class="fas fa-sign-out-alt" onclick="logout()" title="خروج"></i>
+        `;
+    } else {
+        authLinks.innerHTML = `<a href="login.html" class="btn-auth">دخول</a>`;
+    }
+
+    window.logout = function() {
+        if(confirm('تسجيل الخروج؟')) { localStorage.removeItem('hawsbiyaUser'); window.location.reload(); }
+    };
+
+    // === تحميل وعرض الفنادق ===
+    async function loadHotels() {
+        try {
+            const res = await fetch('/api/hotels');
+            allHotels = await res.json();
+            renderHotels(allHotels);
+        } catch (e) { 
+            console.error(e);
+        }
+    }
+
+    function renderHotels(hotels) {
+        const grid = document.getElementById('hotelsGrid');
+        grid.innerHTML = '';
+
+        if (hotels.length === 0) {
+            grid.innerHTML = '<p style="text-align:center; width:100%; color:var(--text-sec);">لا توجد فنادق مطابقة للبحث.</p>';
+            return;
+        }
+
+        hotels.forEach((hotel, index) => {
+            let stars = '';
+            const rating = Math.round(hotel.rating || 4);
+            for(let i = 0; i < 5; i++) {
+                stars += (i < rating) ? '<i class="fas fa-star"></i>' : '<i class="far fa-star"></i>';
+            }
+
+            const card = `
+                <div class="card" data-aos="fade-up" data-aos-delay="${index * 50}">
+                    <img src="${hotel.image}" class="card-image" alt="${hotel.name}">
+                    <div class="card-rating-badge">${stars} <span style="font-size:0.8rem;">(${hotel.rating})</span></div>
+                    <div class="card-content">
+                        <h3>${hotel.name}</h3>
+                        <p style="color:var(--text-sec); font-size:0.9rem;">${hotel.desc || 'إقامة مريحة ومميزة'}</p>
+                        <div style="margin-top:auto; display:flex; justify-content:space-between; align-items:center;">
+                            <div class="price">${hotel.price} دج <span style="font-size:0.8rem;">/ ليلة</span></div>
+                            <button onclick="openBookingModal('${hotel.id}', '${hotel.name}', ${hotel.price})" class="btn-book">حجز</button>
+                        </div>
+                    </div>
+                </div>`;
+            grid.innerHTML += card;
+        });
+    }
+
+    // فلترة
+    window.applyFilters = function() {
+        const query = document.getElementById('searchInput').value.toLowerCase();
+        const stars = document.getElementById('starsSelect').value;
+        const maxPrice = document.getElementById('priceSelect').value;
+
+        const filtered = allHotels.filter(h => {
+            const matchesSearch = h.name.toLowerCase().includes(query) || (h.location && h.location.toLowerCase().includes(query));
+            const matchesStars = stars === 'all' || Math.round(h.rating) == parseInt(stars);
+            const matchesPrice = maxPrice === 'all' || parseInt(h.price) <= parseInt(maxPrice);
+            return matchesSearch && matchesStars && matchesPrice;
+        });
+
+        renderHotels(filtered);
+    };
+
+    loadHotels();
+</script>
+</body>
+</html>

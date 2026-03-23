@@ -1,0 +1,1137 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "username": "admin",
+      "password": "123",
+      "originalName": "Admin",
+      "role": "admin"
+    },
+    {
+      "username": "zaki",
+      "password": "zaki",
+      "originalName": "Zakaria Zeriki",
+      "id": 1767996548589,
+      "role": "user",
+      "email": "zakariazeriki@gmail.com",
+      "phone": "0675500097"
+    }
+  ],
+  "hotels": [
+    {
+      "id": 1,
+      "name": "فندق الأغواط الكبير",
+      "price": 18000,
+      "type": "فندق",
+      "rating": 5,
+      "location": "وسط المدينة",
+      "image": "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&q=80",
+      "desc": "أيقونة الفخامة في المدينة، يتميز بتصميم عصري وخدمات راقية لرجال الأعمال والعائلات.",
+      "amenities": [
+        "مسبح أولمبي",
+        "سبا",
+        "قاعة مؤتمرات",
+        "واي فاي 5G"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "منتجع واحة النخيل",
+      "price": 12500,
+      "type": "منتجع",
+      "rating": 4.8,
+      "location": "منطقة الواحات",
+      "image": "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&q=80",
+      "desc": "استمتع بالهدوء وسط الطبيعة الخلابة وأشجار النخيل مع خدمات فندقية متكاملة.",
+      "amenities": [
+        "حديقة واسعة",
+        "إفطار تقليدي",
+        "مسبح خارجي",
+        "جولات سياحية"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "فندق البستان",
+      "price": 5000,
+      "type": "فندق",
+      "rating": 4.2,
+      "location": "حي المعمورة",
+      "image": "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&q=80",
+      "desc": "خيار اقتصادي ممتاز يتميز بالنظافة والقرب من المرافق الحيوية.",
+      "amenities": [
+        "واي فاي",
+        "موقف سيارات",
+        "تلفاز ذكي"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "دار الضيافة التقليدية",
+      "price": 6500,
+      "type": "نزل",
+      "rating": 4.6,
+      "location": "القصبة القديمة",
+      "image": "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&q=80",
+      "desc": "عش تجربة السكن التقليدي في منزل عتيق تم ترميمه ليناسب راحة الزوار.",
+      "amenities": [
+        "فناء داخلي",
+        "مطبخ مشترك",
+        "شاي مجاني",
+        "تكييف"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "فندق الرمال الذهبية",
+      "price": 9000,
+      "type": "فندق",
+      "rating": 4.5,
+      "location": "طريق المطار",
+      "image": "https://images.unsplash.com/photo-1564501049412-61c2a3083791?auto=format&fit=crop&q=80",
+      "desc": "فندق حديث قريب من المطار، مثالي للمسافرين العابرين ورجال الأعمال.",
+      "amenities": [
+        "نقل للمطار",
+        "فطور صباح",
+        "غرف عازلة للصوت"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "فندق مرحبا",
+      "price": 7500,
+      "type": "فندق",
+      "rating": 4,
+      "location": "الشارع الرئيسي",
+      "image": "https://images.unsplash.com/photo-1596436889106-be35e843f974?auto=format&fit=crop&q=80",
+      "desc": "خدمة ودودة وأسعار معقولة في موقع استراتيجي يسهل الوصول منه لكل مكان.",
+      "amenities": [
+        "مطعم",
+        "خدمة غرف",
+        "واي فاي"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "إقامة السلام",
+      "price": 4000,
+      "type": "شقق",
+      "rating": 3.8,
+      "location": "حي السلام",
+      "image": "https://images.unsplash.com/photo-1522771753035-4a50354b6b00?auto=format&fit=crop&q=80",
+      "desc": "شقق مفروشة مناسبة للعائلات الكبيرة التي تبحث عن الخصوصية والتوفير.",
+      "amenities": [
+        "مطبخ مجهز",
+        "غسالة",
+        "صالة جلوس"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "فندق الجنوب",
+      "price": 5500,
+      "type": "فندق",
+      "rating": 3.9,
+      "location": "المدخل الجنوبي",
+      "image": "https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&q=80",
+      "desc": "محطة مريحة للمسافرين نحو الصحراء الكبرى، توفر الراحة اللازمة.",
+      "amenities": [
+        "موقف شاحنات",
+        "مقهى 24/7",
+        "حمامات واسعة"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "فندق القلعة",
+      "price": 11000,
+      "type": "فندق",
+      "rating": 4.7,
+      "location": "المدينة العتيقة",
+      "image": "https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&q=80",
+      "desc": "إطلالة بانورامية على المدينة القديمة مع ديكورات مستوحاة من التراث.",
+      "amenities": [
+        "تراس علوي",
+        "مطعم تقليدي",
+        "مكتبة"
+      ]
+    },
+    {
+      "id": 10,
+      "name": "فندق ميراد",
+      "price": 8200,
+      "type": "فندق",
+      "rating": 4.3,
+      "location": "وسط المدينة",
+      "image": "https://images.unsplash.com/photo-1590073242678-70ee3fc28e8e?auto=format&fit=crop&q=80",
+      "desc": "فندق عصري صغير (Boutique Hotel) يقدم تجربة شخصية ومميزة.",
+      "amenities": [
+        "ماكينة قهوة",
+        "ديكور عصري",
+        "خدمة كونسيرج"
+      ]
+    },
+    {
+      "id": 11,
+      "name": "نزل عين ماضي",
+      "price": 6000,
+      "type": "نزل",
+      "rating": 4.4,
+      "location": "دائرة عين ماضي",
+      "image": "https://images.unsplash.com/photo-1598928506311-c55ded91a20c?auto=format&fit=crop&q=80",
+      "desc": "موقع مثالي لزيارة الزاوية التيجانية والمعالم التاريخية في المنطقة.",
+      "amenities": [
+        "قرب المعالم",
+        "هدوء",
+        "مرشد سياحي"
+      ]
+    },
+    {
+      "id": 12,
+      "name": "فندق الفرسان",
+      "price": 7000,
+      "type": "فندق",
+      "rating": 4.1,
+      "location": "حي الصنوبر",
+      "image": "https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?auto=format&fit=crop&q=80",
+      "desc": "فندق هادئ محاط بالأشجار، مناسب لمن يبحث عن الابتعاد عن الضجيج.",
+      "amenities": [
+        "حديقة",
+        "شرفات",
+        "فطور مجاني"
+      ]
+    },
+    {
+      "id": 13,
+      "name": "فندق نجمة الصحراء",
+      "price": 14000,
+      "type": "فندق",
+      "rating": 4.9,
+      "location": "طريق غرداية",
+      "image": "https://images.unsplash.com/photo-1551918120-9739cb430c6d?auto=format&fit=crop&q=80",
+      "desc": "تصميم فاخر ومرافق متكاملة تضمن لك إقامة ملكية في بوابة الصحراء.",
+      "amenities": [
+        "جاكوزي",
+        "جيم",
+        "بوفيه مفتوح"
+      ]
+    },
+    {
+      "id": 14,
+      "name": "نزل الأصالة",
+      "price": 4500,
+      "type": "نزل",
+      "rating": 3.7,
+      "location": "سوق المدينة",
+      "image": "https://images.unsplash.com/photo-1505691938895-1cd10274427d?auto=format&fit=crop&q=80",
+      "desc": "بجانب السوق الشعبي مباشرة، حيث يمكنك شراء التذكارات والزرابي بسهولة.",
+      "amenities": [
+        "موقع حيوي",
+        "خزائن أمانات",
+        "أسعار رخيصة"
+      ]
+    },
+    {
+      "id": 15,
+      "name": "فندق الهضاب",
+      "price": 6800,
+      "type": "فندق",
+      "rating": 4,
+      "location": "المنطقة العالية",
+      "image": "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&q=80",
+      "desc": "يقع في منطقة مرتفعة يوفر هواءً نقياً وإطلالة جميلة على غروب الشمس.",
+      "amenities": [
+        "إطلالة",
+        "تكييف",
+        "موقف سيارات"
+      ]
+    },
+    {
+      "id": 16,
+      "name": "دار شهرزاد",
+      "price": 9500,
+      "type": "دار ضيافة",
+      "rating": 4.8,
+      "location": "حي الحدائق",
+      "image": "https://images.unsplash.com/photo-1570213489059-0ecd6a7b3b96?auto=format&fit=crop&q=80",
+      "desc": "دار ضيافة فاخرة بديكورات ألف ليلة وليلة، مثالية للأزواج والعرسان.",
+      "amenities": [
+        "أجواء رومانسية",
+        "عشاء خاص",
+        "حمام تقليدي"
+      ]
+    },
+    {
+      "id": 17,
+      "name": "فندق القوافل",
+      "price": 5200,
+      "type": "فندق",
+      "rating": 3.8,
+      "location": "المحطة البرية",
+      "image": "https://images.unsplash.com/photo-1568084680786-a84f91d1153c?auto=format&fit=crop&q=80",
+      "desc": "أقرب فندق لمحطة الحافلات، يوفر الراحة للمسافرين فور وصولهم.",
+      "amenities": [
+        "مكتب استقبال 24/7",
+        "وجبات سريعة",
+        "واي فاي"
+      ]
+    },
+    {
+      "id": 18,
+      "name": "أجنحة اللوتس",
+      "price": 16000,
+      "type": "أجنحة",
+      "rating": 5,
+      "location": "الحي الإداري",
+      "image": "https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&q=80",
+      "desc": "أجنحة واسعة برجال الأعمال والدبلوماسيين، مع خدمات VIP.",
+      "amenities": [
+        "مكتب خاص",
+        "سيارة مع سائق",
+        "قاعة اجتماعات خاصة"
+      ]
+    },
+    {
+      "id": 19,
+      "name": "نزل كاف الطيور",
+      "price": 5800,
+      "type": "نزل ريفي",
+      "rating": 4.5,
+      "location": "منطقة كاف الطيور",
+      "image": "https://images.unsplash.com/photo-1445019980597-93fa8acb246c?auto=format&fit=crop&q=80",
+      "desc": "تجربة فريدة للنوم وسط الطبيعة الصخرية والجبال، لعشاق المغامرة.",
+      "amenities": [
+        "أنشطة تسلق",
+        "شواء",
+        "سهرات ليلية"
+      ]
+    },
+    {
+      "id": 20,
+      "name": "فندق الشباب",
+      "price": 3000,
+      "type": "نزل",
+      "rating": 3.5,
+      "location": "المركب الرياضي",
+      "image": "https://images.unsplash.com/photo-1555854877-bab0e564b8d5?auto=format&fit=crop&q=80",
+      "desc": "أسعار لا تقبل المنافسة، مناسب للطلاب والفرق الرياضية والرحلات الشبابية.",
+      "amenities": [
+        "أسرة بطابقين",
+        "صالة ألعاب",
+        "ملاعب رياضية"
+      ]
+    }
+  ],
+  "programs": [
+    {
+      "id": 101,
+      "name": "جولة واحات النخيل",
+      "price": 4500,
+      "days": "يوم واحد",
+      "type": "جماعية",
+      "rating": 4.5,
+      "image": "https://images.unsplash.com/photo-1544985220-35759295bea2?auto=format&fit=crop&q=80",
+      "desc": "استكشاف بساتين النخيل القديمة ونظام السقي التقليدي (الفقارات) مع وجبة غداء تقليدية.",
+      "amenities": [
+        "نقل",
+        "غداء",
+        "مرشد سياحي"
+      ]
+    },
+    {
+      "id": 102,
+      "name": "سفاري الصحراء الكبرى",
+      "price": 12000,
+      "days": "3 أيام",
+      "type": "مغامرة",
+      "rating": 5,
+      "image": "https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&q=80",
+      "desc": "مغامرة بسيارات الدفع الرباعي في عمق الكثبان الرملية مع المبيت في الخيام ومشاهدة النجوم.",
+      "amenities": [
+        "دفع رباعي",
+        "خيام",
+        "طباخ خاص",
+        "سهرة فنية"
+      ]
+    },
+    {
+      "id": 103,
+      "name": "جولة القصور العتيقة",
+      "price": 3000,
+      "days": "نصف يوم",
+      "type": "ثقافية",
+      "rating": 4.2,
+      "image": "https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?auto=format&fit=crop&q=80",
+      "desc": "زيارة قصر تاجموت وقصر كوردان للتعرف على تاريخ المنطقة وهندستها المعمارية.",
+      "amenities": [
+        "مرشد تاريخي",
+        "تذاكر دخول",
+        "وجبة خفيفة"
+      ]
+    },
+    {
+      "id": 104,
+      "name": "رحلة جبل عمور",
+      "price": 7000,
+      "days": "يومين",
+      "type": "جبلية",
+      "rating": 4.7,
+      "image": "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&q=80",
+      "desc": "استكشاف الطبيعة الجبلية والنقوش الصخرية في سلسلة جبال عمور الخلابة.",
+      "amenities": [
+        "معدات تسلق",
+        "مخيم جبلي",
+        "إسعافات أولية"
+      ]
+    },
+    {
+      "id": 105,
+      "name": "مهرجان الزربية",
+      "price": 5500,
+      "days": "يوم واحد",
+      "type": "ثقافية",
+      "rating": 4.8,
+      "image": "https://images.unsplash.com/photo-1596701401229-1b20bdb0c563?auto=format&fit=crop&q=80",
+      "desc": "حضور فعاليات عيد الزربية الأغواطية وزيارة ورشات النسيج التقليدية.",
+      "amenities": [
+        "ورشة حية",
+        "غداء (مردود)",
+        "هدايا تذكارية"
+      ]
+    },
+    {
+      "id": 106,
+      "name": "سياحة دينية (التجانية)",
+      "price": 4000,
+      "days": "يوم واحد",
+      "type": "دينية",
+      "rating": 4.6,
+      "image": "https://images.unsplash.com/photo-1564121211835-e88c852648ab?auto=format&fit=crop&q=80",
+      "desc": "زيارة مقر الخلافة العامة للطريقة التجانية بعين ماضي والمعالم الروحية.",
+      "amenities": [
+        "نقل مكيف",
+        "زيارة الزاوية",
+        "كتب مجانية"
+      ]
+    },
+    {
+      "id": 107,
+      "name": "مغامرة كاف الطيور",
+      "price": 6000,
+      "days": "يوم واحد",
+      "type": "مغامرة",
+      "rating": 4.4,
+      "image": "https://images.unsplash.com/photo-1533692328991-08159ff19fca?auto=format&fit=crop&q=80",
+      "desc": "استكشاف التكوينات الصخرية العجيبة في كاف الطيور ومراقبة الحياة البرية.",
+      "amenities": [
+        "مناظير",
+        "دليل محلي",
+        "وجبة شواء"
+      ]
+    },
+    {
+      "id": 108,
+      "name": "غروب الشمس في الضاية",
+      "price": 2500,
+      "days": "مساء",
+      "type": "رومانسية",
+      "rating": 4.9,
+      "image": "https://images.unsplash.com/photo-1472120435266-5310734c3896?auto=format&fit=crop&q=80",
+      "desc": "جلسة شاي وتصوير فوتوغرافي وقت الغروب في منطقة ضاية بن ضحوة.",
+      "amenities": [
+        "شاي ومكسرات",
+        "جلسة عربية",
+        "مصور"
+      ]
+    },
+    {
+      "id": 109,
+      "name": "رحلة الفلك والفضاء",
+      "price": 8500,
+      "days": "ليلة واحدة",
+      "type": "تعليمية",
+      "rating": 4.5,
+      "image": "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&q=80",
+      "desc": "رصد النجوم والكواكب بالتلسكوبات بعيداً عن أضواء المدينة.",
+      "amenities": [
+        "تلسكوب",
+        "خبير فلكي",
+        "عشاء خفيف"
+      ]
+    },
+    {
+      "id": 110,
+      "name": "جولة الدراجات الهوائية",
+      "price": 3500,
+      "days": "صباحي",
+      "type": "رياضية",
+      "rating": 4.3,
+      "image": "https://images.unsplash.com/photo-1541625602330-2277a4c46182?auto=format&fit=crop&q=80",
+      "desc": "جولة بالدراجات الجبلية عبر مسارات الواحات والوديان.",
+      "amenities": [
+        "تأجير دراجات",
+        "خوذة",
+        "زجاجة ماء"
+      ]
+    },
+    {
+      "id": 111,
+      "name": "مخيم الشباب",
+      "price": 5000,
+      "days": "يومين",
+      "type": "شبابية",
+      "rating": 4.1,
+      "image": "https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&q=80",
+      "desc": "أنشطة جماعية، ألعاب، وسهرات نار المخيم للشباب والطلاب.",
+      "amenities": [
+        "خيم",
+        "ألعاب",
+        "فريق تنشيط"
+      ]
+    },
+    {
+      "id": 112,
+      "name": "رحلة الصيد التقليدي",
+      "price": 15000,
+      "days": "يوم واحد",
+      "type": "تراثية",
+      "rating": 4,
+      "image": "https://images.unsplash.com/photo-1628073678037-332926778f99?auto=format&fit=crop&q=80",
+      "desc": "مشاهدة عروض الصيد بالسلوقي والصقور (في المواسم المسموحة).",
+      "amenities": [
+        "سيارات خاصة",
+        "إفطار بري",
+        "تصريح"
+      ]
+    },
+    {
+      "id": 113,
+      "name": "ورشة الطبخ التقليدي",
+      "price": 4000,
+      "days": "نصف يوم",
+      "type": "ثقافية",
+      "rating": 4.7,
+      "image": "https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&q=80",
+      "desc": "تعلم طهي الأطباق الأغواطية الشهيرة (الشخشوخة، المردود) مع عائلات محلية.",
+      "amenities": [
+        "مكونات الطبخ",
+        "وجبة الغداء",
+        "شهادة مشاركة"
+      ]
+    },
+    {
+      "id": 114,
+      "name": "جولة التصوير الفوتوغرافي",
+      "price": 6000,
+      "days": "يوم واحد",
+      "type": "هوايات",
+      "rating": 4.6,
+      "image": "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&q=80",
+      "desc": "زيارة أفضل المواقع لالتقاط صور احترافية للطبيعة والعمران.",
+      "amenities": [
+        "نقل للمواقع",
+        "نصائح تصوير",
+        "غداء"
+      ]
+    },
+    {
+      "id": 115,
+      "name": "استجمام في حمام المعدني",
+      "price": 3000,
+      "days": "يوم واحد",
+      "type": "علاجية",
+      "rating": 4.2,
+      "image": "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&q=80",
+      "desc": "يوم استرخاء وعلاج في الحمامات المعدنية القريبة من المنطقة.",
+      "amenities": [
+        "دخول الحمام",
+        "تدليك",
+        "غداء صحي"
+      ]
+    },
+    {
+      "id": 116,
+      "name": "رحلة الربيع",
+      "price": 4500,
+      "days": "يوم واحد",
+      "type": "عائلية",
+      "rating": 4.8,
+      "image": "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&q=80",
+      "desc": "نزهة عائلية في المروج الخضراء خلال فصل الربيع.",
+      "amenities": [
+        "خيمة عائلية",
+        "ألعاب أطفال",
+        "شواء"
+      ]
+    },
+    {
+      "id": 117,
+      "name": "جولة المدينة ليلاً",
+      "price": 2000,
+      "days": "مساء",
+      "type": "ترفيهية",
+      "rating": 4.1,
+      "image": "https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&q=80",
+      "desc": "جولة في شوارع المدينة النابضة بالحياة وزيارة المقاهي الشعبية.",
+      "amenities": [
+        "مشروبات",
+        "حلويات تقليدية",
+        "جولة مشي"
+      ]
+    },
+    {
+      "id": 118,
+      "name": "اكتشاف الفن الصخري",
+      "price": 7500,
+      "days": "يوم واحد",
+      "type": "تاريخية",
+      "rating": 4.6,
+      "image": "https://images.unsplash.com/photo-1605649487966-b909b9104168?auto=format&fit=crop&q=80",
+      "desc": "رحلة إلى منطقة الغيشة لمشاهدة النقوش الصخرية التي تعود لآلاف السنين.",
+      "amenities": [
+        "تصريح خاص",
+        "خبير آثار",
+        "غداء"
+      ]
+    },
+    {
+      "id": 119,
+      "name": "يوم الفروسية",
+      "price": 5000,
+      "days": "نصف يوم",
+      "type": "رياضية",
+      "rating": 4.4,
+      "image": "https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?auto=format&fit=crop&q=80",
+      "desc": "تعلم ركوب الخيل ومشاهدة عروض الفنتازيا.",
+      "amenities": [
+        "ركوب خيل",
+        "مدرب",
+        "وجبة خفيفة"
+      ]
+    },
+    {
+      "id": 120,
+      "name": "الخلوة الروحية",
+      "price": 10000,
+      "days": "يومين",
+      "type": "تأمل",
+      "rating": 4.9,
+      "image": "https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&q=80",
+      "desc": "انعزال في منطقة هادئة لممارسة اليوغا والتأمل بعيداً عن التكنولوجيا.",
+      "amenities": [
+        "إقامة ريفية",
+        "وجبات نباتية",
+        "جلسات تأمل"
+      ]
+    }
+  ],
+  "souvenirs": [
+    {
+      "id": 201,
+      "name": "زرابية الأغواط",
+      "price": 15000,
+      "category": "نسيج",
+      "image": "https://images.unsplash.com/photo-1596396551468-b4f4d006e919?auto=format&fit=crop&q=80",
+      "desc": "زرابية تقليدية مصنوعة يدوياً من الصوف الخالص، تتميز بألوانها الزاهية ورسوماتها الهندسية."
+    },
+    {
+      "id": 202,
+      "name": "برنوس وبري",
+      "price": 25000,
+      "category": "نسيج",
+      "image": "https://th.bing.com/th/id/OIP.9qg-vK7XqY1ZqY1ZqY1ZqA?rs=1&pid=ImgDetMain",
+      "desc": "برنوس بني فاخر مصنوع من وبر الإبل، خفيف ودافئ، رمز للهمة والوقار."
+    },
+    {
+      "id": 203,
+      "name": "قشابية صوف",
+      "price": 12000,
+      "category": "نسيج",
+      "image": "https://th.bing.com/th/id/R.7b3c8c8c8c8c8c8c8c8c8c8c8c8c8c8c?rik=ABC&pid=ImgRaw",
+      "desc": "قشابية بيضاء منسوجة بدقة، رفيقة الشتاء القارس في الصحراء."
+    },
+    {
+      "id": 204,
+      "name": "تمور دقلة نور (1 كغ)",
+      "price": 800,
+      "category": "مأكولات",
+      "image": "https://images.unsplash.com/photo-1574926054530-540288c8e678?auto=format&fit=crop&q=80",
+      "desc": "أجود أنواع التمور العالمية من بساتين المنطقة، شفافة وعسلية المذاق."
+    },
+    {
+      "id": 205,
+      "name": "طقم شاي صحراوي",
+      "price": 4500,
+      "category": "ديكور",
+      "image": "https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&q=80",
+      "desc": "طقم نحاسي كامل لإعداد الشاي على الجمر، يتضمن البراد والصينية."
+    },
+    {
+      "id": 206,
+      "name": "وردة الرمال",
+      "price": 1500,
+      "category": "ديكور",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Rose_des_sables_-_Tunisie.jpg/800px-Rose_des_sables_-_Tunisie.jpg",
+      "desc": "تحفة جيولوجية طبيعية تشكلت في الصحراء، قطعة ديكور فريدة."
+    },
+    {
+      "id": 207,
+      "name": "سلة حلفاء",
+      "price": 2000,
+      "category": "ديكور",
+      "image": "https://th.bing.com/th/id/OIP.ABC123XYZ?rs=1&pid=ImgDetMain",
+      "desc": "سلة مصنوعة يدوياً من نبات الحلفاء، صديقة للبيئة وتستخدم لحفظ الخبز."
+    },
+    {
+      "id": 208,
+      "name": "عسل السدر",
+      "price": 3500,
+      "category": "مأكولات",
+      "image": "https://images.unsplash.com/photo-1587049352846-4a222e784d38?auto=format&fit=crop&q=80",
+      "desc": "عسل طبيعي 100% من جبال المنطقة، معروف بفوائده الصحية."
+    },
+    {
+      "id": 209,
+      "name": "خنجر مزخرف",
+      "price": 5500,
+      "category": "ديكور",
+      "image": "https://th.bing.com/th/id/OIP.Dagger?rs=1&pid=ImgDetMain",
+      "desc": "خنجر تقليدي للزينة بغمد منقوش، يعكس التراث الحربي للمنطقة."
+    },
+    {
+      "id": 210,
+      "name": "جبة نايلية",
+      "price": 9000,
+      "category": "نسيج",
+      "image": "https://th.bing.com/th/id/R.XYZ123ABC?rik=123&pid=ImgRaw",
+      "desc": "فستان تقليدي نسائي للمناسبات، يتميز بالتطريز اليدوي."
+    },
+    {
+      "id": 211,
+      "name": "فخار تقليدي",
+      "price": 2500,
+      "category": "ديكور",
+      "image": "https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&q=80",
+      "desc": "أواني فخارية مزخرفة بألوان طبيعية، تستخدم للطهي أو الديكور."
+    },
+    {
+      "id": 212,
+      "name": "دهان (سمن) عربي",
+      "price": 1800,
+      "category": "مأكولات",
+      "image": "https://images.unsplash.com/photo-1620921569660-2f5263606231?auto=format&fit=crop&q=80",
+      "desc": "سمن بلدي محضر بالطريقة التقليدية، يضيف نكهة لا تقاوم للأطباق."
+    },
+    {
+      "id": 213,
+      "name": "محفظة جلدية",
+      "price": 4000,
+      "category": "ديكور",
+      "image": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&q=80",
+      "desc": "محفظة مصنوعة من الجلد الطبيعي المدبوغ يدوياً."
+    },
+    {
+      "id": 214,
+      "name": "حلي فضية",
+      "price": 8500,
+      "category": "حلي",
+      "image": "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&q=80",
+      "desc": "أساور وقلائد فضية تقليدية بتصاميم أمازيغية وعربية."
+    },
+    {
+      "id": 215,
+      "name": "رب (دبس التمر)",
+      "price": 1200,
+      "category": "مأكولات",
+      "image": "https://images.unsplash.com/photo-1615485925763-867862f80904?auto=format&fit=crop&q=80",
+      "desc": "عصير التمر المركز، طبيعي وصحي، بديل ممتاز للسكر."
+    },
+    {
+      "id": 216,
+      "name": "شاش (عمامة) صحراوي",
+      "price": 1500,
+      "category": "نسيج",
+      "image": "https://images.unsplash.com/photo-1595325492203-997871404691?auto=format&fit=crop&q=80",
+      "desc": "وشاح طويل لحماية الرأس من شمس الصحراء، متوفر بألوان متعددة."
+    },
+    {
+      "id": 217,
+      "name": "مهراس نحاسي",
+      "price": 3000,
+      "category": "ديكور",
+      "image": "https://th.bing.com/th/id/OIP.Mortar?rs=1&pid=ImgDetMain",
+      "desc": "مهراس تقليدي لطحن التوابل والقهوة، قطعة تراثية في كل بيت."
+    },
+    {
+      "id": 218,
+      "name": "حقيبة سعف",
+      "price": 1000,
+      "category": "ديكور",
+      "image": "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&q=80",
+      "desc": "حقيبة يد خفيفة مصنوعة من سعف النخيل، مثالية للتسوق."
+    },
+    {
+      "id": 219,
+      "name": "كسكسي مفتول يدوياً",
+      "price": 400,
+      "category": "مأكولات",
+      "image": "https://images.unsplash.com/photo-1585937421612-70a008356f36?auto=format&fit=crop&q=80",
+      "desc": "كسكسي من القمح الصلب، معد منزلياً ومجفف بالشمس."
+    },
+    {
+      "id": 220,
+      "name": "صندوق مجوهرات خشبي",
+      "price": 3200,
+      "category": "ديكور",
+      "image": "https://images.unsplash.com/photo-1542224566-6e85f2e6772f?auto=format&fit=crop&q=80",
+      "desc": "صندوق مصنوع من خشب العرعر ومزخرف بنقوش إسلامية."
+    }
+  ],
+  "bookings": [
+    {
+      "serviceId": 1,
+      "serviceName": "فندق الأغواط الكبير",
+      "price": 18000,
+      "customerName": "zeriki zakaria",
+      "phone": "0000000000",
+      "date": "2025-12-02",
+      "user": "zaki",
+      "status": "pending",
+      "id": 1764698988643,
+      "dateCreated": "2025-12-02T18:09:48.643Z",
+      "isDeleted": true
+    },
+    {
+      "serviceId": 1,
+      "serviceName": "فندق الأغواط الكبير",
+      "price": 18000,
+      "customerName": "zeriki zakaria",
+      "phone": "0000000000",
+      "date": "2025-12-02",
+      "user": "zaki",
+      "status": "pending",
+      "id": 1764699143348,
+      "dateCreated": "2025-12-02T18:12:23.348Z",
+      "isDeleted": true
+    },
+    {
+      "serviceId": 101,
+      "serviceName": "جولة واحات النخيل",
+      "price": 4500,
+      "customerName": "zeriki zakaria",
+      "phone": "0000000000",
+      "date": "2025-12-02",
+      "user": "zaki",
+      "status": "pending",
+      "id": 1764709392578,
+      "dateCreated": "2025-12-02T21:03:12.578Z",
+      "isDeleted": true
+    },
+    {
+      "serviceId": 2,
+      "serviceName": "منتجع واحة النخيل",
+      "price": 12500,
+      "customerName": "zeriki zakaria",
+      "phone": "0000000000",
+      "date": "2025-12-02",
+      "user": "zaki",
+      "status": "pending",
+      "id": 1764709404531,
+      "dateCreated": "2025-12-02T21:03:24.531Z",
+      "isDeleted": true
+    },
+    {
+      "serviceId": "103",
+      "serviceName": "جولة القصور العتيقة",
+      "price": 3000,
+      "customerName": "zeriki zakaria",
+      "phone": "0000000000",
+      "user": "zaki",
+      "date": "2025-12-02",
+      "status": "pending",
+      "type": "برنامج سياحي",
+      "id": 1764709439136,
+      "dateCreated": "2025-12-02T21:03:59.136Z",
+      "isDeleted": true
+    },
+    {
+      "serviceId": "103",
+      "serviceName": "جولة القصور العتيقة",
+      "price": 3000,
+      "customerName": "zeriki zakaria",
+      "phone": "0000000000",
+      "user": "zaki",
+      "date": "2025-12-02",
+      "status": "pending",
+      "type": "برنامج (AI)",
+      "id": 1764709472057,
+      "dateCreated": "2025-12-02T21:04:32.057Z",
+      "isDeleted": true
+    },
+    {
+      "serviceId": "106",
+      "serviceName": "سياحة دينية (التجانية)",
+      "price": 4000,
+      "customerName": "zeriki zakaria",
+      "phone": "0000000000",
+      "user": "zaki",
+      "date": "2025-12-02",
+      "status": "pending",
+      "type": "برنامج (AI)",
+      "id": 1764709479868,
+      "dateCreated": "2025-12-02T21:04:39.868Z",
+      "isDeleted": true
+    },
+    {
+      "serviceId": "6",
+      "serviceName": "فندق مرحبا",
+      "price": 7500,
+      "customerName": "zeriki zakaria",
+      "phone": "0000000000",
+      "user": "zaki",
+      "date": "2025-12-02",
+      "status": "pending",
+      "type": "فندق",
+      "id": 1764709501643,
+      "dateCreated": "2025-12-02T21:05:01.643Z",
+      "isDeleted": true
+    },
+    {
+      "serviceId": "4",
+      "serviceName": "دار الضيافة التقليدية",
+      "price": 6500,
+      "customerName": "zeriki zakaria",
+      "phone": "0000000000",
+      "user": "zaki",
+      "date": "2025-12-02",
+      "status": "pending",
+      "type": "فندق (AI)",
+      "id": 1764709523551,
+      "dateCreated": "2025-12-02T21:05:23.551Z",
+      "isDeleted": true
+    },
+    {
+      "serviceId": "202",
+      "serviceName": "برنوس وبري",
+      "price": 25000,
+      "customerName": "zeriki zakaria",
+      "phone": "0000000000",
+      "user": "zaki",
+      "date": "2025-12-02",
+      "status": "pending",
+      "type": "تذكار",
+      "id": 1764709574459,
+      "dateCreated": "2025-12-02T21:06:14.459Z",
+      "isDeleted": true
+    },
+    {
+      "serviceId": 2,
+      "serviceName": "منتجع واحة النخيل",
+      "price": 12500,
+      "customerName": "zeriki zakaria",
+      "phone": "0000000000",
+      "date": "2025-12-02",
+      "user": "zaki",
+      "status": "pending",
+      "id": 1764709653115,
+      "dateCreated": "2025-12-02T21:07:33.115Z",
+      "isDeleted": true
+    },
+    {
+      "serviceId": "102",
+      "serviceName": "سفاري الصحراء الكبرى",
+      "price": 12000,
+      "customerName": "zeriki zakaria",
+      "phone": "0000000000",
+      "user": "zaki",
+      "date": "2025-12-02",
+      "status": "pending",
+      "type": "برنامج سياحي",
+      "id": 1764709764609,
+      "dateCreated": "2025-12-02T21:09:24.609Z",
+      "isDeleted": true
+    },
+    {
+      "serviceId": "101",
+      "serviceName": "جولة واحات النخيل",
+      "price": 4500,
+      "customerName": "zeriki zakaria",
+      "phone": "0000000000",
+      "user": "zaki",
+      "date": "2025-12-02",
+      "status": "pending",
+      "type": "برنامج (AI)",
+      "id": 1764709775037,
+      "dateCreated": "2025-12-02T21:09:35.037Z",
+      "isDeleted": true
+    },
+    {
+      "serviceId": "2",
+      "serviceName": "منتجع واحة النخيل",
+      "price": 12500,
+      "customerName": "zeriki zakaria",
+      "phone": "0000000000",
+      "user": "zaki",
+      "date": "2025-12-02",
+      "status": "pending",
+      "type": "فندق",
+      "id": 1764709784057,
+      "dateCreated": "2025-12-02T21:09:44.057Z",
+      "isDeleted": true
+    },
+    {
+      "serviceId": "3",
+      "serviceName": "فندق البستان",
+      "price": 5000,
+      "customerName": "zeriki zakaria",
+      "phone": "0000000000",
+      "user": "zaki",
+      "date": "2025-12-02",
+      "status": "pending",
+      "type": "فندق (AI)",
+      "id": 1764709793261,
+      "dateCreated": "2025-12-02T21:09:53.261Z",
+      "isDeleted": true
+    },
+    {
+      "serviceId": "120",
+      "serviceName": "الخلوة الروحية",
+      "price": 10000,
+      "customerName": "zeriki zakaria",
+      "phone": "0000000000",
+      "date": "2026-01-07",
+      "user": "zaki",
+      "status": "pending",
+      "type": "برنامج",
+      "id": 1767794259203,
+      "dateCreated": "2026-01-07T13:57:39.203Z",
+      "isDeleted": true
+    },
+    {
+      "serviceId": "106",
+      "serviceName": "سياحة دينية (التجانية)",
+      "price": 4000,
+      "customerName": "zeriki zakaria",
+      "phone": "0000000000",
+      "date": "2026-01-07",
+      "user": "zaki",
+      "status": "pending",
+      "type": "برنامج (AI)",
+      "id": 1767794289570,
+      "dateCreated": "2026-01-07T13:58:09.570Z",
+      "isDeleted": true
+    },
+    {
+      "serviceId": "103",
+      "serviceName": "جولة القصور العتيقة",
+      "price": 3000,
+      "customerName": "Admin",
+      "phone": "000",
+      "date": "2026-01-09",
+      "user": "admin",
+      "status": "pending",
+      "type": "برنامج (AI)",
+      "id": 1767994954416,
+      "dateCreated": "2026-01-09T21:42:34.416Z",
+      "isDeleted": false
+    }
+  ],
+  "visitors": [
+    {
+      "id": 1764698759756,
+      "fingerprint": "undefined_Desktop",
+      "device": "Desktop",
+      "firstVisit": "2025-12-02T18:05:59.756Z",
+      "lastVisit": "2025-12-02T21:06:19.046Z"
+    }
+  ],
+  "messages": [],
+  "history": [
+    {
+      "id": 1764709763435,
+      "username": "zaki",
+      "item": {
+        "id": 102,
+        "name": "سفاري الصحراء الكبرى",
+        "price": 12000,
+        "image": "https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&q=80",
+        "type": "برنامج"
+      },
+      "date": "2025-12-02T21:09:23.435Z"
+    },
+    {
+      "id": 1764709652110,
+      "username": "zaki",
+      "item": {
+        "id": 2,
+        "name": "منتجع واحة النخيل",
+        "price": 12500,
+        "type": "منتجع",
+        "rating": 4.8,
+        "location": "منطقة الواحات",
+        "image": "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&q=80",
+        "desc": "استمتع بالهدوء وسط الطبيعة الخلابة وأشجار النخيل مع خدمات فندقية متكاملة.",
+        "amenities": [
+          "حديقة واسعة",
+          "إفطار تقليدي",
+          "مسبح خارجي",
+          "جولات سياحية"
+        ]
+      },
+      "date": "2025-12-02T21:07:32.110Z"
+    },
+    {
+      "id": 1764709435910,
+      "username": "zaki",
+      "item": {
+        "id": 103,
+        "name": "جولة القصور العتيقة",
+        "price": 3000,
+        "image": "https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?auto=format&fit=crop&q=80",
+        "type": "برنامج"
+      },
+      "date": "2025-12-02T21:03:55.910Z"
+    },
+    {
+      "id": 1764709390454,
+      "username": "zaki",
+      "item": {
+        "id": 101,
+        "name": "جولة واحات النخيل",
+        "price": 4500,
+        "days": "يوم واحد",
+        "type": "جماعية",
+        "rating": 4.5,
+        "image": "https://images.unsplash.com/photo-1544985220-35759295bea2?auto=format&fit=crop&q=80",
+        "desc": "استكشاف بساتين النخيل القديمة ونظام السقي التقليدي (الفقارات) مع وجبة غداء تقليدية.",
+        "amenities": [
+          "نقل",
+          "غداء",
+          "مرشد سياحي"
+        ]
+      },
+      "date": "2025-12-02T21:03:10.454Z"
+    },
+    {
+      "id": 1764699142089,
+      "username": "zaki",
+      "item": {
+        "id": 1,
+        "name": "فندق الأغواط الكبير",
+        "price": 18000,
+        "type": "فندق",
+        "rating": 5,
+        "location": "وسط المدينة",
+        "image": "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&q=80",
+        "desc": "أيقونة الفخامة في المدينة، يتميز بتصميم عصري وخدمات راقية لرجال الأعمال والعائلات.",
+        "amenities": [
+          "مسبح أولمبي",
+          "سبا",
+          "قاعة مؤتمرات",
+          "واي فاي 5G"
+        ]
+      },
+      "date": "2025-12-02T18:12:22.089Z"
+    }
+  ]
+}

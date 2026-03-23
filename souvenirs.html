@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حوس بيا - متجر التذكارات</title>
+    
+    <link rel="stylesheet" href="style.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ==================== تخصيصات متجر التذكارات ==================== */
+        
+        /* 1. Hero Section */
+        .shop-hero {
+            height: 55vh;
+            background: url('https://upload.wikimedia.org/wikipedia/commons/e/e6/Poterie_berbere.jpg') center/cover no-repeat fixed;
+            position: relative;
+            display: flex; align-items: center; justify-content: center; text-align: center;
+            border-radius: 0 0 50px 50px; overflow: hidden; margin-bottom: 60px;
+        }
+        
+        .hero-overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to bottom, rgba(15, 23, 42, 0.7), var(--main-bg));
+        }
+
+        .hero-content { position: relative; z-index: 2; color: white; padding: 20px; }
+        .hero-content h2 { 
+            font-size: 3.5rem; font-weight: 800; margin-bottom: 15px; 
+            text-shadow: 0 5px 20px rgba(0,0,0,0.6);
+        }
+        .hero-content p { font-size: 1.2rem; color: #e2e8f0; max-width: 600px; margin: 0 auto; }
+
+        /* 2. شريط التصنيفات والبحث */
+        .shop-controls {
+            max-width: 1100px; margin: -90px auto 40px; padding: 0 20px;
+            position: relative; z-index: 10;
+        }
+        
+        .control-bar {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--border-color);
+            border-radius: 20px; padding: 20px;
+            display: grid; grid-template-columns: 2fr 1fr 1fr auto; gap: 15px; align-items: end;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+        }
+
+        .filter-group label { 
+            display: block; color: var(--text-sec); font-size: 0.85rem; 
+            margin-bottom: 8px; font-weight: bold; 
+        }
+        
+        .shop-input {
+            width: 100%; padding: 12px 15px; 
+            background: var(--main-bg); color: var(--text-main);
+            border: 1px solid var(--border-color); border-radius: 12px;
+            font-family: inherit; transition: 0.3s;
+        }
+        .shop-input:focus { 
+            border-color: var(--secondary-color); 
+            box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.15); 
+        }
+
+        .btn-search {
+            background: linear-gradient(135deg, var(--secondary-color), #0d9488);
+            color: white; border: none; padding: 12px 25px; border-radius: 12px;
+            font-weight: bold; cursor: pointer; height: 46px;
+            display: flex; align-items: center; gap: 8px; transition: 0.3s;
+        }
+        .btn-search:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(45, 212, 191, 0.3); }
+
+        /* 3. تنسيق بطاقة المنتج */
+        .product-card-img-wrapper {
+            position: relative; height: 250px; overflow: hidden;
+        }
+        .product-card-img-wrapper img {
+            width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease;
+        }
+        .card:hover .product-card-img-wrapper img { transform: scale(1.1); }
+
+        .category-tag {
+            position: absolute; top: 15px; left: 15px;
+            background: rgba(15, 23, 42, 0.8); backdrop-filter: blur(4px);
+            color: white; padding: 5px 12px; border-radius: 20px;
+            font-size: 0.8rem; font-weight: bold; border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .wishlist-btn {
+            position: absolute; top: 15px; right: 15px;
+            width: 35px; height: 35px; border-radius: 50%; background: white;
+            color: #ef4444; border: none; display: flex; align-items: center;
+            justify-content: center; cursor: pointer; box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: 0.3s;
+        }
+        .wishlist-btn:hover { transform: scale(1.1); background: #ef4444; color: white; }
+
+        @media (max-width: 900px) {
+            .control-bar { grid-template-columns: 1fr; }
+            .shop-hero { height: 45vh; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1><i class="fas fa-map-marked-alt"></i> حوس بيا</h1>
+    <nav id="mainNav">
+        <a href="index.html">الرئيسية</a>
+        <a href="programs.html">البرامج</a>
+        <a href="ai-programmes.html">AI برامج</a>
+        <a href="hotels.html">الفنادق</a>
+        <a href="ai-hotels.html">AI فنادق</a>
+        <a href="souvenirs.html" class="active" style="color:var(--secondary-color);">التذكارات</a>
+        <a href="bookings.html">حجوزاتي</a>
+        <a href="contact.html">اتصل بنا</a>
+        
+        <button class="theme-btn" onclick="toggleTheme()" title="تغيير المظهر">
+            <i id="themeIcon" class="fas fa-moon"></i>
+        </button>
+        <div id="authLinks"></div>
+    </nav>
+</header>
+
+<main>
+    <section class="shop-hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content" data-aos="zoom-in">
+            <h2>لمسة من التراث</h2>
+            <p>اقتنِ أجمل التحف والمنتجات التقليدية المصنوعة بأيادي حرفيين جزائريين</p>
+        </div>
+    </section>
+
+    <div class="shop-controls" data-aos="fade-up" data-aos-delay="100">
+        <div class="control-bar">
+            <div class="filter-group">
+                <label><i class="fas fa-search"></i> بحث</label>
+                <input type="text" id="searchInput" class="shop-input" placeholder="زرابي، فخار، حلي...">
+            </div>
+            <div class="filter-group">
+                <label><i class="fas fa-layer-group"></i> التصنيف</label>
+                <select id="categorySelect" class="shop-input">
+                    <option value="all">كل المنتجات</option>
+                    <option value="ديكور">ديكور منزلي</option>
+                    <option value="حلي">مجوهوات وحلي</option>
+                    <option value="ملابس">ملابس تقليدية</option>
+                    <option value="فخار">أواني وفخار</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label><i class="fas fa-coins"></i> السعر</label>
+                <select id="priceSelect" class="shop-input">
+                    <option value="all">الكل</option>
+                    <option value="2000">أقل من 2000 دج</option>
+                    <option value="5000">أقل من 5000 دج</option>
+                    <option value="10000">أقل من 10000 دج</option>
+                </select>
+            </div>
+            <button class="btn-search" onclick="applyFilters()">
+                تصفية <i class="fas fa-filter"></i>
+            </button>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="grid-container" id="souvenirsGrid">
+            <!-- يتم ملؤه بالـ JS -->
+        </div>
+    </div>
+</main>
+
+<footer style="background: #020617; border-top: 1px solid rgba(255,255,255,0.05); padding: 60px 20px 30px; margin-top: auto;">
+    <div class="container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; text-align: right;">
+        <div>
+            <h3 style="color: var(--primary-color); margin-bottom: 20px;">حوس بيا</h3>
+            <p style="color: var(--text-sec); font-size: 0.9rem;">ندعم الحرفيين المحليين ونقدم لك أفضل ما جادت به أناملهم.</p>
+        </div>
+        <div>
+            <h4 style="color: white; margin-bottom: 20px;">الأقسام</h4>
+            <ul style="color: var(--text-sec); line-height: 2; font-size: 0.9rem;">
+                <li><a href="#">الأكثر مبيعاً</a></li>
+                <li><a href="#">عروض خاصة</a></li>
+                <li><a href="#">جديد المتجر</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4 style="color: white; margin-bottom: 20px;">تواصل معنا</h4>
+            <div style="display: flex; gap: 15px; font-size: 1.2rem; color: var(--text-sec);">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+    </div>
+    <div style="text-align: center; margin-top: 50px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.05); color: var(--text-sec); font-size: 0.85rem;">
+        &copy; 2025 حوس بيا - جميع الحقوق محفوظة
+    </div>
+</footer>
+
+<div class="modal-overlay" id="bookingModal">
+    <div class="modal-container">
+        <div class="modal-image">
+            <img id="modalImg" src="" alt="Product Image" style="width:100%; height:100%; object-fit:cover;">
+            <div class="modal-close" onclick="closeModal()" style="position:absolute; top:20px; right:20px;">
+                <i class="fas fa-times"></i>
+            </div>
+        </div>
+        <div class="modal-content">
+            <h2 id="modalTitle" style="color: var(--primary-color);">اسم المنتج</h2>
+            <div id="modalPrice" style="font-size: 1.8rem; font-weight: 800; color: var(--secondary-color); margin: 10px 0;">0 دج</div>
+            <p id="modalDesc" style="color: var(--text-sec); margin-bottom: 25px; line-height:1.6;">وصف المنتج...</p>
+            
+            <div class="booking-form">
+                <div id="userInfoHint" style="background:rgba(45, 212, 191, 0.1); color:var(--secondary-color); padding:10px; border-radius:10px; margin-bottom:15px; display:none; font-size:0.9rem;">
+                    <i class="fas fa-check-circle"></i> الطلب باسم: <strong id="autoName">...</strong>
+                </div>
+                
+                <input type="hidden" id="serviceId">
+                <input type="hidden" id="serviceName">
+                <input type="hidden" id="servicePrice">
+
+                <input type="text" id="bkName" placeholder="الاسم الكامل لاستلام الطلب">
+                <input type="tel" id="bkPhone" placeholder="رقم الهاتف للتواصل">
+                <label style="display:block; margin:10px 0 5px; color:var(--text-sec); font-size:0.9rem;">تاريخ الاستلام المفضل:</label>
+                <input type="date" id="bkDate">
+                
+                <button class="btn-primary" id="confirmBookingBtn" style="width:100%; margin-top:20px; background: linear-gradient(135deg, var(--secondary-color), #0d9488);">
+                    تأكيد الطلب <i class="fas fa-shopping-bag"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal-overlay" id="successModal">
+    <div class="modal-content" style="max-width: 400px; text-align: center; display: block; border-radius: 30px;">
+        <i class="fas fa-box-open" style="font-size: 4rem; color: #10b981; margin-bottom: 20px;"></i>
+        <h3 style="color: var(--text-main);">تم تسجيل طلبك!</h3>
+        <p style="color: var(--text-sec); margin-bottom: 20px;">سيتصل بك فريقنا قريباً لتأكيد التسليم.</p>
+        <button onclick="window.location.href='bookings.html'" class="btn-primary">متابعة طلباتي</button>
+    </div>
+</div>
+
+<div id="chat-widget-btn" onclick="toggleChat()" style="position: fixed; bottom: 30px; right: 30px; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 9999; color: white; background: var(--secondary-color); box-shadow: 0 0 20px rgba(45,212,191,0.4);">
+    <i class="fas fa-comments" style="font-size: 28px;"></i>
+</div>
+
+<div id="chat-box" style="display: none; position: fixed; bottom: 100px; right: 30px; width: 350px; height: 450px; background: var(--card-bg); border-radius: 20px; border: 1px solid var(--border-color); z-index: 9999; flex-direction: column; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.5);">
+    <div style="background: var(--secondary-color); padding: 15px; color: white; display: flex; justify-content: space-between;">
+        <span><i class="fas fa-headset"></i> خدمة العملاء</span>
+        <i class="fas fa-times" onclick="toggleChat()" style="cursor: pointer;"></i>
+    </div>
+    <div id="chat-messages" style="flex: 1; padding: 15px; overflow-y: auto; color: var(--text-main);">
+        <div style="background: rgba(255,255,255,0.1); padding: 10px; border-radius: 10px; display:inline-block;">مرحباً! هل تبحث عن هدية تذكارية محددة؟ 🎁</div>
+    </div>
+    <div style="padding: 15px; border-top: 1px solid var(--border-color); display:flex; gap:10px;">
+        <input type="text" id="chatInput" placeholder="اكتب رسالتك..." style="flex:1; padding:10px; border-radius: 20px; border:none; background:var(--main-bg); color:var(--text-main);">
+        <button onclick="sendMessage()" style="background: var(--secondary-color); border:none; width:40px; height:40px; border-radius:50%; cursor:pointer; color:white;"><i class="fas fa-paper-plane"></i></button>
+    </div>
+</div>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="chat-widget.js"></script>
+<script>
+    'use strict';
+    AOS.init({ duration: 800, once: true });
+
+    let allItems = [];
+
+    // === الثيم + المستخدم (موحد) ===
+    const themeIcon = document.getElementById('themeIcon');
+    if(localStorage.getItem('theme') === 'light'){
+        document.body.classList.add('light-mode');
+        themeIcon.classList.replace('fa-moon', 'fa-sun');
+    }
+    window.toggleTheme = function() {
+        document.body.classList.toggle('light-mode');
+        const isLight = document.body.classList.contains('light-mode');
+        localStorage.setItem('theme', isLight ? 'light' : 'dark');
+        themeIcon.classList.toggle('fa-moon', !isLight);
+        themeIcon.classList.toggle('fa-sun', isLight);
+    };
+
+    const user = JSON.parse(localStorage.getItem('hawsbiyaUser'));
+    const authLinks = document.getElementById('authLinks');
+    if(user) {
+        authLinks.innerHTML = `
+            <a href="profile.html" class="btn-auth"><i class="fas fa-user"></i> ${user.originalName || user.username}</a>
+            <i class="fas fa-sign-out-alt" onclick="logout()" title="خروج"></i>
+        `;
+    } else {
+        authLinks.innerHTML = `<a href="login.html" class="btn-auth">دخول</a>`;
+    }
+
+    window.logout = function() {
+        if(confirm('تسجيل الخروج؟')) { localStorage.removeItem('hawsbiyaUser'); window.location.reload(); }
+    };
+
+    // === تحميل وعرض المنتجات ===
+    async function loadSouvenirs() {
+        try {
+            const res = await fetch('/api/souvenirs');
+            allItems = await res.json();
+            renderItems(allItems);
+        } catch (e) {
+            console.error(e);
+        }
+    }
+
+    function renderItems(items) {
+        const grid = document.getElementById('souvenirsGrid');
+        grid.innerHTML = '';
+
+        if (items.length === 0) {
+            grid.innerHTML = '<p style="text-align:center; width:100%; color:var(--text-sec);">لا توجد منتجات مطابقة.</p>';
+            return;
+        }
+
+        items.forEach((item, index) => {
+            const card = `
+                <div class="card" data-aos="fade-up" data-aos-delay="${index * 50}">
+                    <div class="product-card-img-wrapper">
+                        <img src="${item.image}" alt="${item.name}">
+                        <span class="category-tag">${item.category}</span>
+                        <button class="wishlist-btn"><i class="far fa-heart"></i></button>
+                    </div>
+                    <div class="card-content">
+                        <h3>${item.name}</h3>
+                        <p style="color:var(--text-sec); font-size:0.9rem;">${item.desc || 'منتج تقليدي أصيل'}</p>
+                        <div style="margin-top:auto; display:flex; justify-content:space-between; align-items:center;">
+                            <div class="price">${item.price} دج</div>
+                            <button onclick="openBookingModal('${item.id}', '${item.name}', ${item.price})" class="btn-book">
+                                شراء <i class="fas fa-cart-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>`;
+            grid.innerHTML += card;
+        });
+    }
+
+    // === الفلترة ===
+    window.applyFilters = function() {
+        const query = document.getElementById('searchInput').value.toLowerCase();
+        const category = document.getElementById('categorySelect').value;
+        const maxPrice = document.getElementById('priceSelect').value;
+
+        const filtered = allItems.filter(item => {
+            const matchesSearch = item.name.toLowerCase().includes(query) || (item.desc && item.desc.toLowerCase().includes(query));
+            const matchesCategory = category === 'all' || item.category === category;
+            const matchesPrice = maxPrice === 'all' || parseInt(item.price) <= parseInt(maxPrice);
+            return matchesSearch && matchesCategory && matchesPrice;
+        });
+
+        renderItems(filtered);
+    };
+
+    // === منطق الطلب ===
+    let currentItem = null;
+
+    window.openBookingModal = function(id, name, price) {
+        if(!user) { alert("يجب تسجيل الدخول أولاً"); window.location.href = 'login.html'; return; }
+        
+        currentItem = { id, name, price };
+
+        document.getElementById('serviceId').value = id;
+        document.getElementById('serviceName').value = name;
+        document.getElementById('servicePrice').value = price;
+
+        document.getElementById('modalTitle').innerText = name;
+        document.getElementById('modalPrice').innerText = price + ' دج';
+        document.getElementById('modalDesc').innerText = "منتج تقليدي أصيل";
+        document.getElementById('modalImg').src = "https://upload.wikimedia.org/wikipedia/commons/e/e6/Poterie_berbere.jpg";
+
+        document.getElementById('bkName').value = user.originalName || user.username;
+        document.getElementById('bkPhone').value = user.phone || '';
+        document.getElementById('userInfoHint').style.display = 'block';
+        document.getElementById('autoName').innerText = user.username;
+
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('bkDate').min = today;
+        document.getElementById('bkDate').value = today;
+
+        document.getElementById('bookingModal').classList.add('active');
+    }
+
+    window.closeModal = function() {
+        document.getElementById('bookingModal').classList.remove('active');
+    }
+
+    document.getElementById('confirmBookingBtn').onclick = async function() {
+        const btn = this;
+        btn.innerText = 'جاري الطلب...';
+        btn.disabled = true;
+
+        const bookingData = {
+            serviceId: currentItem.id,
+            serviceName: currentItem.name,
+            price: currentItem.price,
+            customerName: document.getElementById('bkName').value,
+            phone: document.getElementById('bkPhone').value,
+            date: document.getElementById('bkDate').value,
+            user: user.username,
+            status: 'pending',
+            type: 'تذكار'
+        };
+
+        try {
+            const res = await fetch('/api/bookings', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(bookingData)
+            });
+            if (res.ok) {
+                closeModal();
+                document.getElementById('successModal').classList.add('active');
+            }
+        } catch (e) { alert('حدث خطأ'); }
+        finally {
+            btn.innerText = 'تأكيد الطلب';
+            btn.disabled = false;
+        }
+    };
+
+    // === الشات والتتبع ===
+    window.toggleChat = function() {
+        const box = document.getElementById('chat-box');
+        box.style.display = box.style.display === 'none' ? 'flex' : 'none';
+    }
+
+    window.sendMessage = async function() {
+        const input = document.getElementById('chatInput');
+        const text = input.value.trim();
+        if(!text) return;
+
+        const area = document.getElementById('chat-messages');
+        area.innerHTML += `<div style="background:var(--secondary-color); padding:10px; border-radius:10px; margin:5px 0; text-align:left; color:white;">${text}</div>`;
+        input.value = '';
+
+        try {
+            const res = await fetch('/api/chat', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({message: text})
+            });
+            const data = await res.json();
+            area.innerHTML += `<div style="background:rgba(255,255,255,0.1); padding:10px; border-radius:10px; margin:5px 0;">${data.reply}</div>`;
+            area.scrollTop = area.scrollHeight;
+        } catch(e) {}
+    }
+
+    loadSouvenirs();
+</script>
+</body>
+</html>

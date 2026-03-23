@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حوس بيا - الملف الشخصي</title>
+    
+    <link rel="stylesheet" href="style.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ==================== تخصيصات صفحة البروفايل ==================== */
+        body {
+            background: url('https://upload.wikimedia.org/wikipedia/commons/e/e0/Ghardaia_M%27zab.jpg') center/cover no-repeat fixed;
+            min-height: 100vh; display: flex; flex-direction: column;
+        }
+        .page-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to bottom, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.95));
+            z-index: -1;
+        }
+        .profile-container {
+            max-width: 1100px; margin: 40px auto; padding: 0 20px;
+            display: grid; grid-template-columns: 350px 1fr; gap: 30px;
+            flex: 1; width: 100%; position: relative; z-index: 1;
+        }
+        .glass-card {
+            background: rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 25px; padding: 40px 30px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            position: relative; overflow: hidden;
+        }
+        .glass-card::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+        }
+        .profile-sidebar { text-align: center; }
+        .avatar-wrapper {
+            position: relative; width: 140px; height: 140px; margin: 0 auto 20px;
+        }
+        .avatar-circle {
+            width: 100%; height: 100%; border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white; font-size: 4rem; display: flex; align-items: center; justify-content: center;
+            font-weight: 800; border: 4px solid rgba(255,255,255,0.1);
+            box-shadow: 0 10px 30px rgba(139, 92, 246, 0.3);
+        }
+        .user-badge {
+            background: rgba(45, 212, 191, 0.15); color: var(--secondary-color);
+            padding: 5px 15px; border-radius: 20px; font-size: 0.85rem; font-weight: bold;
+            display: inline-block; margin-bottom: 20px; border: 1px solid rgba(45, 212, 191, 0.3);
+        }
+        .stats-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1); padding-top: 25px;
+        }
+        .stat-box {
+            background: rgba(255,255,255,0.03); padding: 15px; border-radius: 15px;
+            transition: 0.3s;
+        }
+        .stat-box:hover { background: rgba(255,255,255,0.07); transform: translateY(-5px); }
+        .stat-number { font-size: 1.5rem; font-weight: 800; color: white; display: block; }
+        .stat-label { font-size: 0.8rem; color: var(--text-sec); }
+        .section-header {
+            display: flex; align-items: center; gap: 15px; margin-bottom: 30px;
+            border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 20px;
+        }
+        .section-header i {
+            font-size: 1.5rem; color: var(--primary-color);
+            background: rgba(139, 92, 246, 0.15); padding: 10px; border-radius: 12px;
+        }
+        .input-group { margin-bottom: 20px; }
+        .input-group label { display: block; margin-bottom: 8px; color: var(--text-sec); font-size: 0.9rem; font-weight: 600; }
+        .input-wrapper { position: relative; }
+        .input-wrapper input {
+            width: 100%; padding: 14px 15px 14px 45px;
+            background: rgba(15, 23, 42, 0.5); border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px; color: white; font-family: inherit; font-size: 1rem;
+            transition: 0.3s;
+        }
+        .input-wrapper input:focus {
+            border-color: var(--secondary-color); background: rgba(15, 23, 42, 0.8);
+            box-shadow: 0 0 0 4px rgba(45, 212, 191, 0.1);
+        }
+        .input-wrapper i {
+            position: absolute; left: 15px; top: 50%; transform: translateY(-50%);
+            color: var(--text-sec); transition: 0.3s;
+        }
+        .input-wrapper input:focus + i { color: var(--secondary-color); }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .full-width { grid-column: 1 / -1; }
+        .btn-save {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: white; border: none; padding: 15px; width: 100%; border-radius: 12px;
+            font-weight: bold; cursor: pointer; font-size: 1.1rem;
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+            transition: 0.3s; box-shadow: 0 10px 20px rgba(139, 92, 246, 0.2);
+        }
+        .btn-save:hover { transform: translateY(-3px); box-shadow: 0 15px 30px rgba(139, 92, 246, 0.4); }
+        .btn-logout {
+            margin-top: 25px; background: rgba(239, 68, 68, 0.1); color: #ef4444;
+            border: 1px solid rgba(239, 68, 68, 0.2); padding: 12px; border-radius: 12px;
+            width: 100%; font-weight: bold; cursor: pointer; transition: 0.3s;
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+        }
+        .btn-logout:hover { background: #ef4444; color: white; }
+        @media (max-width: 900px) {
+            .profile-container { grid-template-columns: 1fr; }
+            .form-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="page-overlay"></div>
+
+<header>
+    <h1><i class="fas fa-map-marked-alt"></i> حوس بيا</h1>
+    <nav id="mainNav">
+        <a href="index.html">الرئيسية</a>
+        <a href="programs.html">البرامج</a>
+        <a href="ai-programmes.html">AI برامج</a>
+        <a href="hotels.html">الفنادق</a>
+        <a href="ai-hotels.html">AI فنادق</a>
+        <a href="souvenirs.html">التذكارات</a>
+        <a href="bookings.html">حجوزاتي</a>
+        <a href="contact.html">اتصل بنا</a>
+        
+        <button class="theme-btn" onclick="toggleTheme()" title="تغيير المظهر">
+            <i id="themeIcon" class="fas fa-moon"></i>
+        </button>
+        <div id="authLinks"></div>
+    </nav>
+</header>
+
+<div class="profile-container">
+    <div class="glass-card profile-sidebar" data-aos="fade-up">
+        <div class="avatar-wrapper">
+            <div class="avatar-circle" id="avatarLetter">؟</div>
+        </div>
+        <h2 style="color:white; margin:0 0 5px;" id="displayUsername">...</h2>
+        <span class="user-badge"><i class="fas fa-check-circle"></i> عضو مميز</span>
+        
+        <div class="stats-grid">
+            <div class="stat-box">
+                <span class="stat-number" id="bookingCount">0</span>
+                <span class="stat-label">حجوزات</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-number" style="color: #f59e0b;">0</span>
+                <span class="stat-label">نقاط ولاء</span>
+            </div>
+        </div>
+
+        <button onclick="logout()" class="btn-logout">
+            <i class="fas fa-sign-out-alt"></i> تسجيل الخروج
+        </button>
+    </div>
+
+    <div class="glass-card" data-aos="fade-up" data-aos-delay="200">
+        <div class="section-header">
+            <i class="fas fa-user-gear"></i>
+            <div>
+                <h3 style="color:white; margin:0;">إعدادات الحساب</h3>
+                <span style="color:var(--text-sec); font-size:0.9rem;">قم بتحديث معلوماتك الشخصية وأمان حسابك</span>
+            </div>
+        </div>
+
+        <div id="alertBox" class="message" style="display: none; margin-bottom: 20px;"></div>
+
+        <form id="profileForm">
+            <div class="form-grid">
+                <div class="input-group">
+                    <label>اسم المستخدم</label>
+                    <div class="input-wrapper">
+                        <input type="text" id="username" disabled>
+                        <i class="fas fa-user-lock"></i>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>الاسم الكامل</label>
+                    <div class="input-wrapper">
+                        <input type="text" id="fullName" placeholder="اسمك الظاهر">
+                        <i class="fas fa-id-card"></i>
+                    </div>
+                </div>
+                <div class="input-group full-width">
+                    <label>البريد الإلكتروني</label>
+                    <div class="input-wrapper">
+                        <input type="email" id="email" placeholder="email@example.com">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                </div>
+                <div class="input-group full-width">
+                    <label>رقم الهاتف</label>
+                    <div class="input-wrapper">
+                        <input type="tel" id="phone" placeholder="0X XX XX XX XX">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                </div>
+                <div class="input-group full-width">
+                    <label>تغيير كلمة المرور</label>
+                    <div class="input-wrapper">
+                        <input type="password" id="password" placeholder="اتركها فارغة إذا لم ترد التغيير">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-save">
+                <i class="fas fa-save"></i> حفظ التغييرات
+            </button>
+        </form>
+    </div>
+</div>
+
+<footer style="background: #020617; border-top: 1px solid rgba(255,255,255,0.05); padding: 60px 20px 30px; margin-top: auto;">
+    <div class="container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; text-align: right;">
+        <div>
+            <h3 style="color: var(--primary-color); margin-bottom: 20px;">حوس بيا</h3>
+            <p style="color: var(--text-sec); font-size: 0.9rem;">منصتك الأولى للسياحة في الجزائر، نجمع بين الأصالة والتكنولوجيا لخدمتك.</p>
+        </div>
+        <div>
+            <h4 style="color: white; margin-bottom: 20px;">روابط سريعة</h4>
+            <ul style="color: var(--text-sec); line-height: 2; font-size: 0.9rem;">
+                <li><a href="ai-programmes.html">المستشار الذكي</a></li>
+                <li><a href="bookings.html">حجوزاتي</a></li>
+                <li><a href="contact.html">مركز المساعدة</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4 style="color: white; margin-bottom: 20px;">تواصل معنا</h4>
+            <div style="display: flex; gap: 15px; font-size: 1.2rem; color: var(--text-sec);">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+            </div>
+        </div>
+    </div>
+    <div style="text-align: center; margin-top: 50px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.05); color: var(--text-sec); font-size: 0.85rem;">
+        &copy; 2025 حوس بيا - جميع الحقوق محفوظة
+    </div>
+</footer>
+
+<div id="chat-widget-btn" onclick="toggleChat()" style="position: fixed; bottom: 30px; right: 30px; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 9999; color: white; background: var(--secondary-color); box-shadow: 0 0 20px rgba(45,212,191,0.4);">
+    <i class="fas fa-headset" style="font-size: 28px;"></i>
+</div>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="chat-widget.js"></script>
+<script>
+    'use strict';
+    AOS.init({ duration: 800, once: true });
+
+    // === الثيم + المستخدم (موحد) ===
+    const themeIcon = document.getElementById('themeIcon');
+    if(localStorage.getItem('theme') === 'light'){
+        document.body.classList.add('light-mode');
+        themeIcon.classList.replace('fa-moon', 'fa-sun');
+    }
+    window.toggleTheme = function() {
+        document.body.classList.toggle('light-mode');
+        const isLight = document.body.classList.contains('light-mode');
+        localStorage.setItem('theme', isLight ? 'light' : 'dark');
+        themeIcon.classList.toggle('fa-moon', !isLight);
+        themeIcon.classList.toggle('fa-sun', isLight);
+    };
+
+    const user = JSON.parse(localStorage.getItem('hawsbiyaUser'));
+    const authLinks = document.getElementById('authLinks');
+    if(!user) {
+        window.location.href = 'login.html';
+    } else {
+        authLinks.innerHTML = `
+            <a href="profile.html" class="btn-auth"><i class="fas fa-user"></i> ${user.originalName || user.username}</a>
+            <i class="fas fa-sign-out-alt" onclick="logout()" title="خروج"></i>
+        `;
+    }
+
+    window.logout = function() {
+        if(confirm('تسجيل الخروج؟')) {
+            localStorage.removeItem('hawsbiyaUser');
+            window.location.href = 'index.html';
+        }
+    };
+
+    // === تحميل البيانات ===
+    async function loadProfile() {
+        try {
+            const res = await fetch(`/api/users/${user.username}`);
+            const data = await res.json();
+            const u = data.user || user;
+
+            document.getElementById('displayUsername').innerText = u.originalName || u.username;
+            document.getElementById('avatarLetter').innerText = (u.originalName || u.username).charAt(0).toUpperCase();
+
+            document.getElementById('username').value = u.username;
+            document.getElementById('fullName').value = u.originalName || '';
+            document.getElementById('email').value = u.email || '';
+            document.getElementById('phone').value = u.phone || '';
+        } catch(e) {
+            // fallback to localStorage
+            document.getElementById('displayUsername').innerText = user.originalName || user.username;
+            document.getElementById('avatarLetter').innerText = (user.originalName || user.username).charAt(0).toUpperCase();
+        }
+    }
+
+    async function loadBookingCount() {
+        try {
+            const res = await fetch(`/api/bookings?username=${user.username}`);
+            const bookings = await res.json();
+            const count = bookings.filter(b => !b.isDeleted).length;
+            document.getElementById('bookingCount').innerText = count;
+        } catch(e) {}
+    }
+
+    // === حفظ التعديلات ===
+    document.getElementById('profileForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const btn = document.querySelector('.btn-save');
+        const alertBox = document.getElementById('alertBox');
+        const original = btn.innerHTML;
+
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري الحفظ...';
+        btn.disabled = true;
+        alertBox.style.display = 'none';
+
+        const formData = {
+            username: document.getElementById('username').value,
+            originalName: document.getElementById('fullName').value,
+            email: document.getElementById('email').value,
+            phone: document.getElementById('phone').value,
+            password: document.getElementById('password').value
+        };
+
+        try {
+            const res = await fetch('/api/profile/update', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(formData)
+            });
+            const result = await res.json();
+
+            if(result.success) {
+                alertBox.className = 'message success';
+                alertBox.innerHTML = '✅ تم حفظ التعديلات بنجاح!';
+                alertBox.style.display = 'block';
+
+                const updatedUser = { ...user, ...formData };
+                localStorage.setItem('hawsbiyaUser', JSON.stringify(updatedUser));
+                document.getElementById('displayUsername').innerText = formData.originalName || user.username;
+                document.getElementById('avatarLetter').innerText = (formData.originalName || user.username).charAt(0).toUpperCase();
+                document.getElementById('password').value = '';
+            } else {
+                throw new Error(result.message || 'فشل الحفظ');
+            }
+        } catch(err) {
+            alertBox.className = 'message error';
+            alertBox.innerHTML = '❌ ' + err.message;
+            alertBox.style.display = 'block';
+        } finally {
+            btn.innerHTML = original;
+            btn.disabled = false;
+        }
+    });
+
+    // === الشات ===
+    window.toggleChat = function() {
+        const box = document.getElementById('chat-box');
+        box.style.display = box.style.display === 'none' ? 'flex' : 'none';
+    };
+
+    // تشغيل
+    loadProfile();
+    loadBookingCount();
+</script>
+</body>
+</html>

@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حوس بيا - البرامج السياحية</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ==================== تخصيصات صفحة البرامج ==================== */
+        .programs-hero {
+            height: 60vh;
+            background: url('https://upload.wikimedia.org/wikipedia/commons/3/36/Tassili_n%27Ajjer_National_Park.jpg') center/cover no-repeat fixed;
+            position: relative;
+            display: flex; align-items: center; justify-content: center; text-align: center;
+            border-radius: 0 0 50px 50px; overflow: hidden; margin-bottom: 50px;
+        }
+        
+        .hero-overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to bottom, rgba(15, 23, 42, 0.6), var(--main-bg));
+        }
+
+        .hero-content { position: relative; z-index: 2; color: white; padding: 20px; }
+        .hero-content h2 { 
+            font-size: 3rem; font-weight: 800; margin-bottom: 10px; 
+            text-shadow: 0 5px 15px rgba(0,0,0,0.5);
+        }
+        .hero-content p { font-size: 1.2rem; color: #cbd5e1; max-width: 600px; margin: 0 auto; }
+
+        .filter-container {
+            max-width: 1000px; margin: -80px auto 50px; padding: 20px;
+            position: relative; z-index: 10;
+        }
+        
+        .filter-bar {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--border-color);
+            border-radius: 20px; padding: 20px;
+            display: flex; gap: 15px; flex-wrap: wrap; align-items: center;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+        }
+
+        .filter-group { flex: 1; min-width: 200px; }
+        .filter-group label { 
+            display: block; color: var(--text-sec); font-size: 0.85rem; 
+            margin-bottom: 8px; font-weight: bold; 
+        }
+        
+        .filter-input {
+            width: 100%; padding: 12px 15px; 
+            background: var(--main-bg);
+            color: var(--text-main);
+            border: 1px solid var(--border-color); border-radius: 12px;
+            font-family: inherit; transition: 0.3s;
+        }
+        
+        .filter-input:focus { 
+            border-color: var(--primary-color); 
+            box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.2);
+        }
+
+        .btn-filter {
+            background: linear-gradient(135deg, var(--secondary-color), #10b981);
+            color: white; border: none; padding: 12px 25px; border-radius: 12px;
+            font-weight: bold; cursor: pointer; height: 48px; margin-top: 24px;
+            display: flex; align-items: center; gap: 8px; transition: 0.3s;
+        }
+
+        .card-price-badge {
+            position: absolute; top: 15px; right: 15px;
+            background: rgba(15, 23, 42, 0.9); padding: 5px 12px;
+            border-radius: 12px; font-weight: bold; color: var(--secondary-color);
+            border: 1px solid rgba(45, 212, 191, 0.3);
+            z-index: 2;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1><i class="fas fa-map-marked-alt"></i> حوس بيا</h1>
+    <nav id="mainNav">
+        <a href="index.html">الرئيسية</a>
+        <a href="programs.html" class="active" style="color:var(--secondary-color);">البرامج</a>
+        <a href="ai-programmes.html">AI برامج</a>
+        <a href="hotels.html">الفنادق</a>
+        <a href="ai-hotels.html">AI فنادق</a>
+        <a href="souvenirs.html">التذكارات</a>
+        <a href="bookings.html">حجوزاتي</a>
+        <a href="contact.html">اتصل بنا</a>
+
+        <button class="theme-btn" onclick="toggleTheme()" title="تغيير المظهر">
+            <i id="themeIcon" class="fas fa-moon"></i>
+        </button>
+        <div id="authLinks"></div>
+    </nav>
+</header>
+
+<main>
+    <section class="programs-hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content" data-aos="fade-up">
+            <h2>رحلات استثنائية</h2>
+            <p>من الصحراء الذهبية إلى الشواطئ الساحرة، اختر مغامرتك القادمة</p>
+        </div>
+    </section>
+
+    <div class="filter-container" data-aos="fade-up" data-aos-delay="100">
+        <div class="filter-bar">
+            <div class="filter-group">
+                <label><i class="fas fa-search"></i> بحث</label>
+                <input type="text" id="searchInput" class="filter-input" placeholder="وجهة، اسم البرنامج...">
+            </div>
+            <div class="filter-group">
+                <label><i class="fas fa-tags"></i> التصنيف</label>
+                <select id="categorySelect" class="filter-input">
+                    <option value="all">الكل</option>
+                    <option value="مغامرة">مغامرة وصحراء</option>
+                    <option value="عائلي">عائلية وترفيه</option>
+                    <option value="ثقافي">ثقافة وتاريخ</option>
+                    <option value="شاطئ">شاطئية</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label><i class="fas fa-money-bill-wave"></i> السعر الأقصى</label>
+                <select id="priceSelect" class="filter-input">
+                    <option value="all">كل الأسعار</option>
+                    <option value="5000">أقل من 5000 دج</option>
+                    <option value="10000">أقل من 10000 دج</option>
+                    <option value="20000">أقل من 20000 دج</option>
+                </select>
+            </div>
+            <button class="btn-filter" onclick="applyFilters()">
+                تصفية النتائج
+            </button>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="grid-container" id="programsGrid">
+            <!-- يتم ملؤه بالـ JS -->
+        </div>
+    </div>
+</main>
+
+<footer style="background: #020617; border-top: 1px solid rgba(255,255,255,0.05); padding: 60px 20px 30px; margin-top: auto;">
+    <div class="container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; text-align: right;">
+        <div>
+            <h3 style="color: var(--primary-color); margin-bottom: 20px;">حوس بيا</h3>
+            <p style="color: var(--text-sec); font-size: 0.9rem;">بوابتك لاكتشاف جمال الجزائر بطريقة عصرية وذكية.</p>
+        </div>
+        <div>
+            <h4 style="color: white; margin-bottom: 20px;">خدماتنا</h4>
+            <ul style="color: var(--text-sec); line-height: 2; font-size: 0.9rem;">
+                <li><a href="programs.html">البرامج السياحية</a></li>
+                <li><a href="ai-programmes.html">تخطيط بالذكاء الاصطناعي</a></li>
+                <li><a href="souvenirs.html">متجر التذكارات</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4 style="color: white; margin-bottom: 20px;">تابعنا</h4>
+            <div style="display: flex; gap: 15px; font-size: 1.2rem; color: var(--text-sec);">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+        </div>
+    </div>
+    <div style="text-align: center; margin-top: 50px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.05); color: var(--text-sec); font-size: 0.85rem;">
+        &copy; 2025 حوس بيا - جميع الحقوق محفوظة
+    </div>
+</footer>
+
+<!-- مودال الحجز (نفس تصميمك) -->
+<div class="modal-overlay" id="bookingModal">
+    <!-- نفس كود المودال الخاص بك -->
+</div>
+
+<div class="modal-overlay" id="successModal">
+    <!-- نفس كود successModal الخاص بك -->
+</div>
+
+<!-- الشات (نفس تصميمك) -->
+<div id="chat-widget-btn" onclick="toggleChat()" style="position: fixed; bottom: 30px; right: 30px; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 9999; color: white; background: var(--secondary-color); box-shadow: 0 0 20px rgba(45,212,191,0.4);">
+    <i class="fas fa-comments" style="font-size: 28px;"></i>
+</div>
+
+<div id="chat-box" style="display: none; position: fixed; bottom: 100px; right: 30px; width: 350px; height: 450px; background: var(--card-bg); border-radius: 20px; border: 1px solid var(--border-color); z-index: 9999; flex-direction: column; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.5);">
+    <!-- نفس كود الشات الخاص بك -->
+</div>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="chat-widget.js"></script>
+<script>
+    'use strict';
+    AOS.init({ duration: 800, once: true });
+
+    let allPrograms = [];
+
+    // الثيم + المستخدم (موحد)
+    const themeIcon = document.getElementById('themeIcon');
+    if(localStorage.getItem('theme') === 'light'){
+        document.body.classList.add('light-mode');
+        themeIcon.classList.replace('fa-moon', 'fa-sun');
+    }
+    window.toggleTheme = function() {
+        document.body.classList.toggle('light-mode');
+        const isLight = document.body.classList.contains('light-mode');
+        localStorage.setItem('theme', isLight ? 'light' : 'dark');
+        themeIcon.classList.toggle('fa-moon', !isLight);
+        themeIcon.classList.toggle('fa-sun', isLight);
+    };
+
+    const user = JSON.parse(localStorage.getItem('hawsbiyaUser'));
+    const authLinks = document.getElementById('authLinks');
+    if(user) {
+        authLinks.innerHTML = `
+            <a href="profile.html" class="btn-auth"><i class="fas fa-user"></i> ${user.originalName || user.username}</a>
+            <i class="fas fa-sign-out-alt" onclick="logout()" title="خروج"></i>
+        `;
+    } else {
+        authLinks.innerHTML = `<a href="login.html" class="btn-auth">دخول</a>`;
+    }
+
+    window.logout = function() {
+        if(confirm('تسجيل الخروج؟')) { localStorage.removeItem('hawsbiyaUser'); window.location.reload(); }
+    };
+
+    // تحميل وعرض البرامج
+    async function loadPrograms() {
+        try {
+            const res = await fetch('/api/programs');
+            allPrograms = await res.json();
+            renderPrograms(allPrograms);
+        } catch (e) { 
+            console.error(e);
+        }
+    }
+
+    function renderPrograms(programs) {
+        const grid = document.getElementById('programsGrid');
+        grid.innerHTML = '';
+
+        programs.forEach((prog, index) => {
+            const itemString = encodeURIComponent(JSON.stringify(prog));
+            const card = `
+                <div class="card" data-aos="fade-up" data-aos-delay="${index * 50}">
+                    <img src="${prog.image}" class="card-image" alt="${prog.name}">
+                    <div class="card-badge" style="top:15px; left:15px;">
+                        <i class="fas fa-clock"></i> ${prog.days || '3 أيام'}
+                    </div>
+                    <div class="card-price-badge">${prog.price} دج</div>
+                    <div class="card-content">
+                        <h3>${prog.name}</h3>
+                        <div class="card-meta">
+                            <span><i class="fas fa-tag"></i> ${prog.type}</span>
+                            <span><i class="fas fa-star" style="color:#f59e0b"></i> ${prog.rating || '4.8'}</span>
+                        </div>
+                        <button onclick="openBookingModal('${itemString}')" class="btn-book">
+                            حجز الآن <i class="fas fa-arrow-left"></i>
+                        </button>
+                    </div>
+                </div>`;
+            grid.innerHTML += card;
+        });
+    }
+
+    window.applyFilters = function() {
+        const query = document.getElementById('searchInput').value.toLowerCase();
+        const filtered = allPrograms.filter(p => 
+            p.name.toLowerCase().includes(query)
+        );
+        renderPrograms(filtered);
+    };
+
+    loadPrograms();
+</script>
+</body>
+</html>

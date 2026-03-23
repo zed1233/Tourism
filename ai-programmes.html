@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حوس بيا - المستشار السياحي الذكي</title>
+    
+    <link rel="stylesheet" href="style.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ==================== تخصيصات صفحة AI ==================== */
+        
+        /* 1. Hero Section */
+        .ai-hero {
+            height: 50vh;
+            background: url('https://images.unsplash.com/photo-1488646953014-85cb44e25828?q=80&w=1935&auto=format&fit=crop') center/cover no-repeat fixed;
+            position: relative;
+            display: flex; align-items: center; justify-content: center; text-align: center;
+            border-radius: 0 0 50px 50px; overflow: hidden; margin-bottom: 60px;
+        }
+        
+        .hero-overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to bottom, rgba(139, 92, 246, 0.4), var(--main-bg));
+        }
+
+        .hero-content { position: relative; z-index: 2; color: white; padding: 20px; }
+        .hero-content h2 { 
+            font-size: 3.5rem; font-weight: 800; margin-bottom: 10px; 
+            text-shadow: 0 0 30px rgba(139, 92, 246, 0.6);
+        }
+        .hero-content p { font-size: 1.2rem; color: #e2e8f0; max-width: 600px; margin: 0 auto; }
+
+        /* 2. محرك الذكاء الاصطناعي (الواجهة الرئيسية) */
+        .ai-interface {
+            max-width: 1000px; margin: -100px auto 50px; padding: 0 20px;
+            position: relative; z-index: 10;
+        }
+
+        .ai-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(25px); -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 30px; padding: 40px;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+
+        /* بطاقات الاهتمامات */
+        .pref-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 20px; margin-bottom: 40px;
+        }
+
+        .pref-option {
+            background: rgba(255,255,255,0.05); border: 2px solid transparent;
+            padding: 25px 15px; border-radius: 20px; cursor: pointer;
+            transition: 0.3s; position: relative; overflow: hidden;
+        }
+        
+        .pref-option:hover { transform: translateY(-5px); background: rgba(255,255,255,0.1); }
+        
+        .pref-option.selected {
+            border-color: var(--secondary-color);
+            background: rgba(45, 212, 191, 0.15);
+            box-shadow: 0 0 20px rgba(45, 212, 191, 0.2);
+        }
+
+        .pref-icon {
+            font-size: 2.5rem; margin-bottom: 15px; color: var(--text-sec);
+            transition: 0.3s; display: block;
+        }
+        .pref-option.selected .pref-icon { color: var(--secondary-color); transform: scale(1.1); }
+        .pref-title { font-weight: bold; color: var(--text-main); font-size: 1rem; }
+
+        /* شريط الميزانية */
+        .budget-container {
+            margin: 40px 0; padding: 20px; background: rgba(0,0,0,0.2); border-radius: 20px;
+        }
+        
+        input[type=range] {
+            width: 100%; height: 8px; background: rgba(255,255,255,0.1);
+            border-radius: 5px; outline: none; -webkit-appearance: none; cursor: pointer;
+        }
+        
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none; width: 25px; height: 25px; border-radius: 50%;
+            background: var(--secondary-color); box-shadow: 0 0 15px var(--secondary-color);
+            cursor: pointer; transition: 0.2s; margin-top: -8px;
+        }
+        
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%; height: 8px; cursor: pointer; background: transparent; border-radius: 5px;
+        }
+
+        /* زر التحليل */
+        .btn-analyze {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: white; border: none; padding: 18px 50px; border-radius: 50px;
+            font-weight: 800; font-size: 1.2rem; cursor: pointer;
+            box-shadow: 0 10px 30px rgba(139, 92, 246, 0.4);
+            transition: 0.3s; display: inline-flex; align-items: center; gap: 10px;
+        }
+        .btn-analyze:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 15px 40px rgba(139, 92, 246, 0.6); }
+
+        /* 3. عرض النتائج */
+        .results-section { display: none; padding: 0 20px 60px; }
+        
+        .ai-suggestion-card {
+            background: var(--card-bg); border: 1px solid var(--border-color);
+            border-radius: 25px; overflow: hidden; margin-bottom: 30px;
+            display: grid; grid-template-columns: 350px 1fr;
+            transition: 0.3s; position: relative;
+        }
+        .ai-suggestion-card:hover { transform: translateY(-5px); border-color: var(--secondary-color); }
+
+        .suggestion-img { width: 100%; height: 100%; object-fit: cover; }
+        
+        .suggestion-content { padding: 30px; display: flex; flex-direction: column; }
+        
+        .match-score {
+            display: flex; align-items: center; gap: 10px; margin-bottom: 15px;
+            background: rgba(16, 185, 129, 0.1); color: #10b981;
+            padding: 8px 15px; border-radius: 12px; width: fit-content; font-weight: bold;
+        }
+
+        .ai-reason-box {
+            background: rgba(139, 92, 246, 0.1); border-left: 4px solid var(--primary-color);
+            padding: 15px; border-radius: 0 10px 10px 0; margin: 15px 0;
+            color: #e2e8f0; font-size: 0.95rem;
+        }
+        .ai-reason-box i { color: var(--primary-color); margin-left: 8px; }
+
+        /* Loader */
+        .ai-loader {
+            display: none; text-align: center; padding: 60px;
+        }
+        .pulse-ring {
+            width: 80px; height: 80px; border-radius: 50%; background: var(--secondary-color);
+            margin: 0 auto 20px; animation: pulse-ring 2s infinite; position: relative;
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(0.5); opacity: 1; }
+            100% { transform: scale(2); opacity: 0; }
+        }
+
+        @media (max-width: 900px) {
+            .ai-hero { height: 40vh; }
+            .ai-suggestion-card { grid-template-columns: 1fr; }
+            .suggestion-img { height: 250px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1><i class="fas fa-map-marked-alt"></i> حوس بيا</h1>
+    <nav id="mainNav">
+        <a href="index.html">الرئيسية</a>
+        <a href="programs.html">البرامج</a>
+        <a href="ai-programmes.html" class="active" style="color:var(--secondary-color);">AI برامج</a>
+        <a href="hotels.html">الفنادق</a>
+        <a href="ai-hotels.html">AI فنادق</a>
+        <a href="souvenirs.html">التذكارات</a>
+        <a href="bookings.html">حجوزاتي</a>
+        <a href="contact.html">اتصل بنا</a>
+        
+        <button class="theme-btn" onclick="toggleTheme()" title="تغيير المظهر">
+            <i id="themeIcon" class="fas fa-moon"></i>
+        </button>
+        <div id="authLinks"></div>
+    </nav>
+</header>
+
+<main>
+    <section class="ai-hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content" data-aos="zoom-in">
+            <h2>مستشارك السياحي الذكي</h2>
+            <p>خوارزميات متطورة تصمم لك رحلة العمر بناءً على اهتماماتك وميزانيتك بدقة متناهية</p>
+        </div>
+    </section>
+
+    <div class="ai-interface" data-aos="fade-up">
+        <div class="ai-card">
+            <h3 style="margin-bottom: 30px; font-size: 1.5rem; color: var(--text-main);">
+                <i class="fas fa-sliders-h" style="color:var(--primary-color);"></i> خصص رحلتك
+            </h3>
+
+            <div class="pref-grid">
+                <div class="pref-option" onclick="selectInterest(this, 'adventure')">
+                    <i class="fas fa-hiking pref-icon"></i>
+                    <span class="pref-title">مغامرة واستكشاف</span>
+                </div>
+                <div class="pref-option" onclick="selectInterest(this, 'relax')">
+                    <i class="fas fa-spa pref-icon"></i>
+                    <span class="pref-title">استرخاء وهدوء</span>
+                </div>
+                <div class="pref-option" onclick="selectInterest(this, 'culture')">
+                    <i class="fas fa-landmark pref-icon"></i>
+                    <span class="pref-title">ثقافة وتاريخ</span>
+                </div>
+                <div class="pref-option" onclick="selectInterest(this, 'family')">
+                    <i class="fas fa-users pref-icon"></i>
+                    <span class="pref-title">عائلية وترفيه</span>
+                </div>
+            </div>
+
+            <div class="budget-container">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 15px;">
+                    <span style="font-weight: bold; color: var(--text-sec);">الميزانية القصوى</span>
+                    <span style="font-weight: 800; color: var(--secondary-color); font-size: 1.2rem;">
+                        <span id="budgetValue">5000</span> دج
+                    </span>
+                </div>
+                <input type="range" id="budgetRange" min="1000" max="20000" step="500" value="5000" oninput="updateBudgetValue(this.value)">
+                <div style="display: flex; justify-content: space-between; margin-top: 10px; color: var(--text-dim); font-size: 0.8rem;">
+                    <span>1000 دج</span>
+                    <span>20000 دج</span>
+                </div>
+            </div>
+
+            <button class="btn-analyze" onclick="runAiAnalysis()">
+                <i class="fas fa-microchip"></i> تحليل وإنشاء الرحلة
+            </button>
+        </div>
+    </div>
+
+    <div class="ai-loader" id="aiLoader">
+        <div class="pulse-ring"></div>
+        <h3 style="color: var(--text-main);">جاري معالجة البيانات...</h3>
+        <p style="color: var(--text-sec);">نقوم بمطابقة تفضيلاتك مع أكثر من 50 وجهة سياحية</p>
+    </div>
+
+    <div class="results-section container" id="resultsArea">
+        <h2 style="text-align: center; margin-bottom: 40px; color: var(--text-main);">
+            <i class="fas fa-check-circle" style="color:#10b981;"></i> أفضل الاقتراحات لك:
+        </h2>
+        <div id="programsList"></div>
+    </div>
+</main>
+
+<footer style="background: #020617; border-top: 1px solid rgba(255,255,255,0.05); padding: 60px 20px 30px; margin-top: auto;">
+    <div class="container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; text-align: right;">
+        <div>
+            <h3 style="color: var(--primary-color); margin-bottom: 20px;">حوس بيا</h3>
+            <p style="color: var(--text-sec); font-size: 0.9rem;">الذكاء الاصطناعي في خدمة السياحة الجزائرية.</p>
+        </div>
+        <div>
+            <h4 style="color: white; margin-bottom: 20px;">خدماتنا</h4>
+            <ul style="color: var(--text-sec); line-height: 2; font-size: 0.9rem;">
+                <li><a href="programs.html">البرامج</a></li>
+                <li><a href="hotels.html">الفنادق</a></li>
+                <li><a href="contact.html">الدعم</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4 style="color: white; margin-bottom: 20px;">تابعنا</h4>
+            <div style="display: flex; gap: 15px; font-size: 1.2rem; color: var(--text-sec);">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+        </div>
+    </div>
+    <div style="text-align: center; margin-top: 50px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.05); color: var(--text-sec); font-size: 0.85rem;">
+        &copy; 2025 حوس بيا - جميع الحقوق محفوظة
+    </div>
+</footer>
+
+<div class="modal-overlay" id="bookingModal">
+    <div class="modal-container">
+        <div class="modal-image">
+            <img id="modalImg" src="" alt="Program Image" style="width:100%; height:100%; object-fit:cover;">
+            <div class="modal-close" onclick="closeModal()" style="position:absolute; top:20px; right:20px;">
+                <i class="fas fa-times"></i>
+            </div>
+        </div>
+        <div class="modal-content">
+            <h2 id="modalTitle" style="color: var(--primary-color);">عنوان البرنامج</h2>
+            <div id="modalPrice" style="font-size: 1.5rem; font-weight: bold; color: var(--secondary-color); margin: 10px 0;">0 دج</div>
+            <p id="modalDesc" style="color: var(--text-sec); margin-bottom: 20px;">الوصف...</p>
+            
+            <div class="booking-form">
+                <div id="userInfoHint" style="background:rgba(139, 92, 246, 0.1); color:var(--primary-color); padding:10px; border-radius:10px; margin-bottom:15px; display:none; font-size:0.9rem;">
+                    <i class="fas fa-user-check"></i> الحجز باسم: <strong id="autoName">...</strong>
+                </div>
+                
+                <input type="hidden" id="serviceId">
+                <input type="hidden" id="serviceName">
+                <input type="hidden" id="servicePrice">
+
+                <input type="text" id="bkName" placeholder="الاسم الكامل">
+                <input type="tel" id="bkPhone" placeholder="رقم الهاتف">
+                <label style="display:block; margin:10px 0 5px; color:var(--text-sec); font-size:0.9rem;">تاريخ الرحلة:</label>
+                <input type="date" id="bkDate">
+                
+                <button class="btn-primary" id="confirmBookingBtn" style="width:100%; margin-top:15px;">تأكيد الحجز</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal-overlay" id="successModal">
+    <div class="modal-content" style="max-width: 400px; text-align: center; display: block; border-radius: 30px;">
+        <i class="fas fa-check-circle" style="font-size: 4rem; color: #10b981; margin-bottom: 20px;"></i>
+        <h3 style="color: var(--text-main);">تم الحجز بنجاح!</h3>
+        <p style="color: var(--text-sec); margin-bottom: 20px;">تم تسجيل رحلتك، يمكنك متابعتها في صفحة حجوزاتي.</p>
+        <button onclick="window.location.href='bookings.html'" class="btn-primary">الذهاب للحجوزات</button>
+    </div>
+</div>
+
+<div id="chat-widget-btn" onclick="toggleChat()" style="position: fixed; bottom: 30px; right: 30px; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 9999; color: white; background: var(--secondary-color); box-shadow: 0 0 20px rgba(45,212,191,0.4);">
+    <i class="fas fa-comments" style="font-size: 28px;"></i>
+</div>
+
+<div id="chat-box" style="display: none; position: fixed; bottom: 100px; right: 30px; width: 350px; height: 450px; background: var(--card-bg); border-radius: 20px; border: 1px solid var(--border-color); z-index: 9999; flex-direction: column; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.5);">
+    <div style="background: var(--primary-color); padding: 15px; color: white; display: flex; justify-content: space-between;">
+        <span><i class="fas fa-robot"></i> المساعد الذكي</span>
+        <i class="fas fa-times" onclick="toggleChat()" style="cursor: pointer;"></i>
+    </div>
+    <div id="chat-messages" style="flex: 1; padding: 15px; overflow-y: auto; color: var(--text-main);">
+        <div style="background: rgba(255,255,255,0.1); padding: 10px; border-radius: 10px; display:inline-block;">أنا هنا لمساعدتك في اختيار وجهتك! 🤖</div>
+    </div>
+    <div style="padding: 15px; border-top: 1px solid var(--border-color); display:flex; gap:10px;">
+        <input type="text" id="chatInput" placeholder="اكتب سؤالك..." style="flex:1; padding:10px; border-radius: 20px; border:none; background:var(--main-bg); color:var(--text-main);">
+        <button onclick="sendMessage()" style="background: var(--secondary-color); border:none; width:40px; height:40px; border-radius:50%; cursor:pointer; color:white;"><i class="fas fa-paper-plane"></i></button>
+    </div>
+</div>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="chat-widget.js"></script>
+<script>
+    'use strict';
+    AOS.init({ duration: 800, once: true });
+
+    // === الثيم + المستخدم (موحد مع باقي الصفحات) ===
+    const themeIcon = document.getElementById('themeIcon');
+    if(localStorage.getItem('theme') === 'light'){
+        document.body.classList.add('light-mode');
+        themeIcon.classList.replace('fa-moon', 'fa-sun');
+    }
+    window.toggleTheme = function() {
+        document.body.classList.toggle('light-mode');
+        const isLight = document.body.classList.contains('light-mode');
+        localStorage.setItem('theme', isLight ? 'light' : 'dark');
+        themeIcon.classList.toggle('fa-moon', !isLight);
+        themeIcon.classList.toggle('fa-sun', isLight);
+    };
+
+    const user = JSON.parse(localStorage.getItem('hawsbiyaUser'));
+    const authLinks = document.getElementById('authLinks');
+    if(user) {
+        authLinks.innerHTML = `
+            <a href="profile.html" class="btn-auth"><i class="fas fa-user"></i> ${user.originalName || user.username}</a>
+            <i class="fas fa-sign-out-alt" onclick="logout()" title="خروج"></i>
+        `;
+    } else {
+        authLinks.innerHTML = `<a href="login.html" class="btn-auth">دخول</a>`;
+    }
+
+    window.logout = function() {
+        if(confirm('تسجيل الخروج؟')) { localStorage.removeItem('hawsbiyaUser'); window.location.reload(); }
+    };
+
+    // === منطق الذكاء الاصطناعي ===
+    let userPreferences = { interest: null, budget: 5000 };
+
+    window.selectInterest = function(element, type) {
+        document.querySelectorAll('.pref-option').forEach(el => el.classList.remove('selected'));
+        element.classList.add('selected');
+        userPreferences.interest = type;
+    }
+
+    window.updateBudgetValue = function(val) {
+        document.getElementById('budgetValue').innerText = val;
+        userPreferences.budget = parseInt(val);
+    }
+
+    window.runAiAnalysis = async function() {
+        if (!userPreferences.interest) {
+            alert("⚠️ من فضلك اختر نمط الرحلة أولاً!");
+            return;
+        }
+
+        document.querySelector('.ai-interface').style.display = 'none';
+        document.getElementById('aiLoader').style.display = 'block';
+        document.getElementById('resultsArea').style.display = 'none';
+
+        try {
+            const response = await fetch('/api/programs');
+            const programs = await response.json();
+
+            const scoredPrograms = programs.map(program => {
+                let score = 0;
+                let reasons = [];
+                const typeMap = { 'مغامرة': 'adventure', 'جبلية': 'adventure', 'صحراء': 'adventure', 'ثقافية': 'culture', 'تاريخية': 'culture', 'دينية': 'culture', 'عائلية': 'family', 'ترفيهية': 'family', 'استرخاء': 'relax', 'شاطئ': 'relax' };
+                
+                if (typeMap[program.type] === userPreferences.interest) {
+                    score += 50; reasons.push("✅ مطابق تماماً لنمطك المفضل");
+                }
+                if (parseInt(program.price) <= userPreferences.budget) {
+                    score += 40; reasons.push("💰 ضمن ميزانيتك المحددة");
+                } else if (parseInt(program.price) <= userPreferences.budget + 2000) {
+                    score += 15; reasons.push("⚠️ أعلى قليلاً من الميزانية");
+                }
+
+                return { ...program, matchScore: score, aiReason: reasons };
+            });
+
+            const bestMatches = scoredPrograms
+                .filter(p => p.matchScore > 0)
+                .sort((a, b) => b.matchScore - a.matchScore)
+                .slice(0, 3);
+
+            setTimeout(() => displayResults(bestMatches), 1800);
+
+        } catch (e) {
+            console.error(e);
+            alert("حدث خطأ أثناء الاتصال بالخادم");
+            document.querySelector('.ai-interface').style.display = 'block';
+            document.getElementById('aiLoader').style.display = 'none';
+        }
+    }
+
+    function displayResults(programs) {
+        document.getElementById('aiLoader').style.display = 'none';
+        const list = document.getElementById('programsList');
+        list.innerHTML = '';
+        document.getElementById('resultsArea').style.display = 'block';
+
+        if (programs.length === 0) {
+            list.innerHTML = '<div style="text-align:center; padding:40px; background:var(--card-bg); border-radius:20px;"><h3>للأسف، لم نجد برامج تطابق معاييرك.</h3><button onclick="location.reload()" class="btn-primary" style="width:auto;">إعادة المحاولة</button></div>';
+            return;
+        }
+
+        programs.forEach((prog, index) => {
+            const matchPercent = Math.min(Math.round((prog.matchScore / 90) * 100), 98);
+            const html = `
+                <div class="ai-suggestion-card" data-aos="fade-up" data-aos-delay="${index * 100}">
+                    <img src="${prog.image}" class="suggestion-img" alt="${prog.name}">
+                    <div class="suggestion-content">
+                        <div class="match-score">
+                            <i class="fas fa-chart-pie"></i> نسبة التطابق: ${matchPercent}%
+                        </div>
+                        <h3>${prog.name}</h3>
+                        <p style="color:var(--text-sec);">${prog.desc}</p>
+                        <div class="ai-reason-box">
+                            <strong><i class="fas fa-robot"></i> لماذا اخترنا هذا؟</strong><br>
+                            ${prog.aiReason.map(r => `• ${r}`).join('<br>')}
+                        </div>
+                        <div style="margin-top:auto; display:flex; justify-content:space-between;">
+                            <span style="font-size:1.3rem; font-weight:800; color:var(--secondary-color);">${prog.price} دج</span>
+                            <button class="btn-analyze" style="width:auto; padding:10px 30px;" onclick="openBookingModal('${prog.id}', '${prog.name}', ${prog.price})">
+                                احجز الآن
+                            </button>
+                        </div>
+                    </div>
+                </div>`;
+            list.innerHTML += html;
+        });
+    }
+
+    // منطق الحجز
+    window.openBookingModal = function(id, name, price) {
+        if(!user) { alert("يجب تسجيل الدخول أولاً"); window.location.href = 'login.html'; return; }
+        
+        document.getElementById('serviceId').value = id;
+        document.getElementById('serviceName').value = name;
+        document.getElementById('servicePrice').value = price;
+
+        document.getElementById('modalTitle').innerText = name;
+        document.getElementById('modalPrice').innerText = price + ' دج';
+        document.getElementById('modalDesc').innerText = "تم اختياره بواسطة المستشار الذكي";
+        document.getElementById('modalImg').src = "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&q=80&w=1000";
+
+        document.getElementById('bkName').value = user.originalName || user.username;
+        document.getElementById('bkPhone').value = user.phone || '';
+        document.getElementById('userInfoHint').style.display = 'block';
+        document.getElementById('autoName').innerText = user.username;
+
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('bkDate').min = today;
+        document.getElementById('bkDate').value = today;
+
+        document.getElementById('bookingModal').classList.add('active');
+    }
+
+    window.closeModal = function() {
+        document.getElementById('bookingModal').classList.remove('active');
+    }
+
+    document.getElementById('confirmBookingBtn').onclick = async function() {
+        const dateVal = document.getElementById('bkDate').value;
+        if(!dateVal) { alert("يرجى اختيار التاريخ"); return; }
+
+        const btn = this;
+        btn.innerText = 'جاري المعالجة...';
+        btn.disabled = true;
+
+        const bookingData = {
+            serviceId: document.getElementById('serviceId').value,
+            serviceName: document.getElementById('serviceName').value,
+            price: parseInt(document.getElementById('servicePrice').value),
+            customerName: document.getElementById('bkName').value,
+            phone: document.getElementById('bkPhone').value,
+            date: dateVal,
+            user: user.username,
+            status: 'pending',
+            type: 'برنامج (AI)',
+            id: Date.now()
+        };
+
+        try {
+            const res = await fetch('/api/bookings', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(bookingData)
+            });
+            if (res.ok) {
+                closeModal();
+                document.getElementById('successModal').classList.add('active');
+            }
+        } catch (e) { alert('حدث خطأ'); }
+        finally {
+            btn.innerText = 'تأكيد الحجز';
+            btn.disabled = false;
+        }
+    };
+
+    // الشات والتتبع
+    window.toggleChat = function() {
+        const box = document.getElementById('chat-box');
+        box.style.display = box.style.display === 'none' ? 'flex' : 'none';
+    }
+
+    window.sendMessage = async function() {
+        const input = document.getElementById('chatInput');
+        const text = input.value.trim();
+        if(!text) return;
+
+        const area = document.getElementById('chat-messages');
+        area.innerHTML += `<div style="background:var(--primary-color); padding:10px; border-radius:10px; margin:5px 0; text-align:left; color:white;">${text}</div>`;
+        input.value = '';
+
+        try {
+            const res = await fetch('/api/chat', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({message: text})
+            });
+            const data = await res.json();
+            area.innerHTML += `<div style="background:rgba(255,255,255,0.1); padding:10px; border-radius:10px; margin:5px 0;">${data.reply}</div>`;
+            area.scrollTop = area.scrollHeight;
+        } catch(e) {}
+    }
+</script>
+</body>
+</html>
